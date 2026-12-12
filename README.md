@@ -79,6 +79,10 @@ current one is kept as `items.backup.json`):
   code actions, comment, terminal and git buttons. In Terminal, iTerm2, Tabby, Warp and Ghostty it
   shows Ctrl+C, Clear, New tab and buttons that type `npm run dev`, `git status` and `git pull`.
 
+The full guide to these features and to a complete example config is in
+[docs/touchbar-extras.md](docs/touchbar-extras.md) (English and Arabic); the config itself is
+[presets/touchbar-extras.json](presets/touchbar-extras.json).
+
 Then change what you like in **Customize Touch Bar…**: your name in the greeting, the pet (cat, dog,
 dino or none) and its house, the commands, and so on. **Native Touch Bar while typing** in the menu
 shows the app's own Touch Bar while a text field has focus.
@@ -649,7 +653,7 @@ defaults write Toxblh.MTMR com.toxblh.mtmr.typing.keepApps -array com.microsoft.
 
 ```js
  "action": "openUrl",
- "url": "https://google.com",
+ "url": "https://google.com", // or a file URL, or "~/Projects" for a folder in your home folder
 ```
 
 ## Additional parameters:

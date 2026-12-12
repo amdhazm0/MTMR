@@ -622,7 +622,9 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
             }
         case let .openUrl(url: url):
             return {
-                if let url = URL(string: url), NSWorkspace.shared.open(url) {
+                // "~/folder" opens a path in the home folder.
+                let target = url.hasPrefix("~") ? URL(fileURLWithPath: NSString(string: url).expandingTildeInPath) : URL(string: url)
+                if let url = target, NSWorkspace.shared.open(url) {
                     #if DEBUG
                         print("URL was successfully opened")
                     #endif
