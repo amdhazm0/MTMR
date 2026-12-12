@@ -13,6 +13,7 @@
 		802F0888034EADE828CB094D /* BluetoothBatteryBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE29A4CBDAF29E5501C21381 /* BluetoothBatteryBarItem.swift */; };
 		16DDB6DEE473B78DEC16475D /* VolumeEjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14007C4049262EC719F21FD7 /* VolumeEjector.swift */; };
 		5F08D4196E61B8C5FDE455F1 /* TouchBarVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF8E2FC66A68813F6C1A2CE /* TouchBarVisibility.swift */; };
+		A11A0005AB1A0005AB1A0005 /* TypingFocusWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A0006AB1A0006AB1A0006 /* TypingFocusWatcher.swift */; };
 		8A9AB2ECAFC1645533A5CCA1 /* BluetoothBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C2734951E7D789941C6A70 /* BluetoothBattery.swift */; };
 		3C9910F6B6811CA26BF2985C /* VolumeEjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14007C4049262EC719F21FD7 /* VolumeEjector.swift */; };
 		67609E190088506AD6E8CB3C /* TouchBarVisibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF8E2FC66A68813F6C1A2CE /* TouchBarVisibility.swift */; };
@@ -149,6 +150,7 @@
 		AE29A4CBDAF29E5501C21381 /* BluetoothBatteryBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothBatteryBarItem.swift; sourceTree = "<group>"; };
 		14007C4049262EC719F21FD7 /* VolumeEjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeEjector.swift; sourceTree = "<group>"; };
 		BDF8E2FC66A68813F6C1A2CE /* TouchBarVisibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchBarVisibility.swift; sourceTree = "<group>"; };
+		A11A0006AB1A0006AB1A0006 /* TypingFocusWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingFocusWatcher.swift; sourceTree = "<group>"; };
 		18C2734951E7D789941C6A70 /* BluetoothBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothBattery.swift; sourceTree = "<group>"; };
 		1A10CA1E0000000000000001 /* Localization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Localization.swift; sourceTree = "<group>"; };
 		1A10CA1E0000000000000004 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -377,6 +379,7 @@
 				B05600D22083E9BB00EB218D /* CustomSlider.swift */,
 				14007C4049262EC719F21FD7 /* VolumeEjector.swift */,
 				BDF8E2FC66A68813F6C1A2CE /* TouchBarVisibility.swift */,
+				A11A0006AB1A0006AB1A0006 /* TypingFocusWatcher.swift */,
 				18C2734951E7D789941C6A70 /* BluetoothBattery.swift */,
 				36A778BD20A6C27100B38714 /* GeneralExtensions.swift */,
 				B0F3112420C9E35F0076BB88 /* SupportNSTouchBar.swift */,
@@ -687,6 +690,7 @@
 				802F0888034EADE828CB094D /* BluetoothBatteryBarItem.swift in Sources */,
 				16DDB6DEE473B78DEC16475D /* VolumeEjector.swift in Sources */,
 				5F08D4196E61B8C5FDE455F1 /* TouchBarVisibility.swift in Sources */,
+				A11A0005AB1A0005AB1A0005 /* TypingFocusWatcher.swift in Sources */,
 				8A9AB2ECAFC1645533A5CCA1 /* BluetoothBattery.swift in Sources */,
 				368EDDE720812A1D00E10953 /* ScrollViewItem.swift in Sources */,
 				B04B7BB72087398C00C835D0 /* BatteryBarItem.swift in Sources */,

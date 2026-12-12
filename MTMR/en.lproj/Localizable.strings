@@ -378,3 +378,5 @@
 "option.cat" = "cat";
 "option.dog" = "dog";
 "option.dino" = "dino";
+"Native Touch Bar while typing" = "Native Touch Bar while typing";
+"Keep MTMR while typing in current app" = "Keep MTMR while typing in current app";

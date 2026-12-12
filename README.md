@@ -526,6 +526,16 @@ Displays upcoming events from macOS Calendar.  Does not display current event.
 
 
 
+## Native Touch Bar while typing
+
+Turn on **Native Touch Bar while typing** in the status menu, and MTMR steps aside while a text field, text view, search field or editable web content has focus. The app's own Touch Bar shows (typing suggestions, emoji, formatting); MTMR comes back when focus leaves the input. It needs the Accessibility permission and watches only focus changes of the front app, with no polling.
+
+For apps where you type all the time and want MTMR's bar (editors, terminals), open the app and choose **Keep MTMR while typing in current app**. The list can also be set from the terminal:
+
+```sh
+defaults write Toxblh.MTMR com.toxblh.mtmr.typing.keepApps -array com.microsoft.VSCode com.apple.Terminal
+```
+
 ## Actions:
 
 ### Example:

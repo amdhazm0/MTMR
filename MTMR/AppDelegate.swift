@@ -37,6 +37,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         DoNotDisturb.startObserving()
 
         TouchBarController.shared.setupControlStripPresence()
+        TypingFocusWatcher.shared.refresh()
 
         if let button = statusItem.button {
             button.image = #imageLiteral(resourceName: "StatusImage")
@@ -123,6 +124,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    @objc func toggleNativeBarWhileTyping(_: Any?) {
+        AppSettings.nativeBarWhileTyping.toggle()
+        if AppSettings.nativeBarWhileTyping {
+            AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeRetainedValue() as NSString: true] as NSDictionary)
+        }
+        TypingFocusWatcher.shared.refresh()
+        createMenu()
+    }
+
+    @objc func toggleKeepWhileTyping(_: Any?) {
+        guard let appIdentifier = TouchBarController.shared.frontmostApplicationIdentifier else { return }
+        var apps = AppSettings.typingKeepAppIds
+        if let index = apps.firstIndex(of: appIdentifier) {
+            apps.remove(at: index)
+        } else {
+            apps.append(appIdentifier)
+        }
+        AppSettings.typingKeepAppIds = apps
+        TypingFocusWatcher.shared.refresh()
+        createMenu()
+    }
+
     @objc func toggleHapticFeedback(_ item: NSMenuItem) {
         item.state = item.state == .on ? .off : .on
         AppSettings.hapticFeedbackState = item.state == .on
@@ -204,6 +227,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let toggleBlackList = NSMenuItem(title: NSLocalizedString("Toggle current app in blacklist", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleBlackListedApp(_:)), keyEquivalent: "B")
         toggleBlackList.state = isBlockedApp ? .on : .off
 
+        let nativeBarWhileTyping = NSMenuItem(title: NSLocalizedString("Native Touch Bar while typing", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleNativeBarWhileTyping(_:)), keyEquivalent: "")
+        nativeBarWhileTyping.state = AppSettings.nativeBarWhileTyping ? .on : .off
+
+        let keepWhileTyping = NSMenuItem(title: NSLocalizedString("Keep MTMR while typing in current app", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleKeepWhileTyping(_:)), keyEquivalent: "")
+        keepWhileTyping.state = TouchBarController.shared.frontmostApplicationIdentifier.map { AppSettings.typingKeepAppIds.contains($0) } == true ? .on : .off
+        keepWhileTyping.isEnabled = AppSettings.nativeBarWhileTyping
+
         let hideControlStrip = NSMenuItem(title: NSLocalizedString("Hide Control Strip", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleControlStrip(_:)), keyEquivalent: "T")
         hideControlStrip.state = AppSettings.showControlStripState ? .off : .on
 
@@ -226,6 +256,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(hapticFeedback)
         menu.addItem(hideControlStrip)
         menu.addItem(toggleBlackList)
+        menu.addItem(nativeBarWhileTyping)
+        menu.addItem(keepWhileTyping)
         menu.addItem(startAtLogin)
         menu.addItem(multitouchGestures)
         menu.addItem(languageMenuItem())
