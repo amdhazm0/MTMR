@@ -368,3 +368,12 @@
 "  not connected" = "  未连接";
 " (not paired)" = "（未配对）";
 "option.icon" = "图标";
+"Keyboard shortcut" = "键盘快捷键";
+"Virtual key code, e.g. 1 = S." = "虚拟键码，例如 1 = S。";
+"Modifiers" = "修饰键";
+"Any of command, option, control, shift." = "command、option、control、shift 中的任意几个。";
+"Type text" = "输入文字";
+"Typed into the focused app, whatever the keyboard layout." = "输入到当前应用，与键盘布局无关。";
+"Press Return" = "按回车";
+"Presses Return after the text, e.g. to run a terminal command." = "输入后按回车，例如运行终端命令。";
+"Text" = "文字";

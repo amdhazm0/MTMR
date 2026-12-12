@@ -368,3 +368,12 @@
 "  not connected" = "  not connected";
 " (not paired)" = " (not paired)";
 "option.icon" = "icon";
+"Keyboard shortcut" = "Keyboard shortcut";
+"Virtual key code, e.g. 1 = S." = "Virtual key code, e.g. 1 = S.";
+"Modifiers" = "Modifiers";
+"Any of command, option, control, shift." = "Any of command, option, control, shift.";
+"Type text" = "Type text";
+"Typed into the focused app, whatever the keyboard layout." = "Typed into the focused app, whatever the keyboard layout.";
+"Press Return" = "Press Return";
+"Presses Return after the text, e.g. to run a terminal command." = "Presses Return after the text, e.g. to run a terminal command.";
+"Text" = "Text";
