@@ -381,3 +381,5 @@
 "Native Touch Bar while typing" = "Native Touch Bar while typing";
 "Keep MTMR while typing in current app" = "Keep MTMR while typing in current app";
 "Native Touch Bar while typing (needs Accessibility)" = "Native Touch Bar while typing (needs Accessibility)";
+"Icon: the layout's flag. Label: a globe and a short name such as EN." = "Icon: the layout's flag. Label: a globe and a short name such as EN.";
+"option.label" = "label";
