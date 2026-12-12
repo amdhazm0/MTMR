@@ -25,6 +25,16 @@ final class TypingFocusWatcher {
 
     private var observer: AXObserver?
     private var appElement: AXUIElement?
+    /// A Chromium browser we asked to expose its web content; asked to stop again when it leaves the front.
+    private var enhancedBrowser: AXUIElement?
+
+    /// Chromium browsers expose page content (WhatsApp Web, Gmail…) only to assistive apps that set
+    /// AXEnhancedUserInterface; Electron apps take AXManualAccessibility instead.
+    private static let chromiumBrowsers: Set<String> = [
+        "com.google.Chrome", "com.google.Chrome.beta", "com.google.Chrome.canary", "org.chromium.Chromium",
+        "com.brave.Browser", "com.microsoft.edgemac", "company.thebrowser.Browser", "com.operasoftware.Opera",
+        "com.vivaldi.Vivaldi",
+    ]
     private var restoreWork: DispatchWorkItem?
 
     private init() {
@@ -47,6 +57,11 @@ final class TypingFocusWatcher {
         }
         observer = nil
         appElement = nil
+        if let browser = enhancedBrowser {
+            // Keeping it on would make Chrome maintain its accessibility tree all the time.
+            AXUIElementSetAttributeValue(browser, "AXEnhancedUserInterface" as CFString, kCFBooleanFalse)
+            enhancedBrowser = nil
+        }
     }
 
     private func attach(to app: NSRunningApplication?) {
@@ -63,6 +78,10 @@ final class TypingFocusWatcher {
         let element = AXUIElementCreateApplication(pid)
         // Chromium and Electron apps (Slack, Chrome) build their accessibility tree only when asked.
         AXUIElementSetAttributeValue(element, "AXManualAccessibility" as CFString, kCFBooleanTrue)
+        if Self.chromiumBrowsers.contains(app.bundleIdentifier ?? "") {
+            AXUIElementSetAttributeValue(element, "AXEnhancedUserInterface" as CFString, kCFBooleanTrue)
+            enhancedBrowser = element
+        }
 
         var created: AXObserver?
         let callback: AXObserverCallback = { _, _, _, refcon in
