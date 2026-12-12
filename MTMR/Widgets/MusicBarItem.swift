@@ -70,6 +70,7 @@ class MusicBarItem: CustomButtonTouchBarItem {
             finishViewConfiguration = { [weak self] in self?.installPetView() }
         }
 
+        observePlayerNotifications()
         refreshAndSchedule()
     }
 
@@ -82,7 +83,10 @@ class MusicBarItem: CustomButtonTouchBarItem {
         }
     }
 
-    deinit { timer?.invalidate() }
+    deinit {
+        timer?.invalidate()
+        DistributedNotificationCenter.default().removeObserver(self)
+    }
 
     private var isPetShown: Bool { petView.map { !$0.isHidden } ?? false }
 
@@ -251,112 +255,103 @@ class MusicBarItem: CustomButtonTouchBarItem {
         }
     }
 
+    /// AppleEvents to the players block until the player answers, so they run here, not on the main thread.
+    private static let pollQueue = DispatchQueue(label: "mtmr.music.poll", qos: .utility)
+    private var isPolling = false
+
     func refreshAndSchedule() {
-        DispatchQueue.main.async { [weak self] in
-            guard let self = self else { return }
-            self.updatePlayer()
-            DispatchQueue.main.asyncAfter(deadline: .now() + self.interval) { [weak self] in
-                self?.refreshAndSchedule()
+        updatePlayer()
+        DispatchQueue.main.asyncAfter(deadline: .now() + interval) { [weak self] in
+            self?.refreshAndSchedule()
+        }
+    }
+
+    /// Music and Spotify announce track changes; refresh right away instead of waiting for the next poll.
+    private func observePlayerNotifications() {
+        for name in ["com.apple.Music.playerInfo", "com.apple.iTunes.playerInfo", "com.spotify.client.PlaybackStateChanged"] {
+            DistributedNotificationCenter.default().addObserver(self, selector: #selector(playerNotification),
+                                                                name: NSNotification.Name(name), object: nil)
+        }
+    }
+
+    @objc private func playerNotification(_: Notification) {
+        updatePlayer()
+    }
+
+    func updatePlayer() {
+        guard !isPolling else { return }
+        isPolling = true
+        let players = playerBundleIdentifiers
+        Self.pollQueue.async { [weak self] in
+            let found = Self.nowPlaying(players)
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.isPolling = false
+                self.apply(title: found?.title, player: found?.player)
             }
         }
     }
 
-    func updatePlayer() {
-        var iconUpdated = false
-        var titleUpdated = false
-
-        for ident in playerBundleIdentifiers {
-            if let musicPlayer = SBApplication(bundleIdentifier: ident.rawValue) {
-                if musicPlayer.isRunning {
-                    var tempTitle = ""
-                    if ident == .Spotify {
-                        tempTitle = (musicPlayer as SpotifyApplication).title
-                    } else if ident == .iTunes {
-                        tempTitle = (musicPlayer as iTunesApplication).title
-                    } else if ident == .Music {
-                       tempTitle = (musicPlayer as MusicApplication).title
-                    } else if ident == .VOX {
-                        tempTitle = (musicPlayer as VoxApplication).title
-                    } else if ident == .Safari {
-                        let safariApplication = musicPlayer as SafariApplication
-                        let safariWindows = safariApplication.windows?().compactMap({ $0 as? SafariWindow })
-                        for window in safariWindows! {
-                            for tab in window.tabs!() {
-                                let tab = tab as! SafariTab
-                                if (tab.URL?.starts(with: "https://music.yandex.ru"))! {
-                                    //                                    if (!(tab.name?.hasSuffix("на Яндекс.Музыке"))!) {
-                                    tempTitle = (tab.name)!
-                                    break
-                                    //                                    }
-                                } else if (tab.URL?.starts(with: "https://vk.com/audios"))! || (tab.URL?.starts(with: "https://vk.com/music"))! {
-                                    tempTitle = (tab.name)!
-                                    break
-                                } else if (tab.URL?.starts(with: "https://www.youtube.com/watch"))! {
-                                    tempTitle = (tab.name)!
-                                    break
-                                }
-                            }
-                        }
-                    } else if ident == .Chrome {
-                        let chromeApplication = musicPlayer as GoogleChromeApplication
-                        let chromeWindows = chromeApplication.windows?().compactMap({ $0 as? GoogleChromeWindow })
-                        for window in chromeWindows! {
-                            for tab in window.tabs!() {
-                                let tab = tab as! GoogleChromeTab
-                                if (tab.URL?.starts(with: "https://music.yandex.ru"))! {
-                                    if !(tab.title?.hasSuffix("на Яндекс.Музыке"))! {
-                                        tempTitle = tab.title!
-                                        break
-                                    }
-                                } else if (tab.URL?.starts(with: "https://vk.com/audios"))! || (tab.URL?.starts(with: "https://vk.com/music"))! {
-                                    tempTitle = tab.title!
-                                    break
-                                } else if (tab.URL?.starts(with: "https://www.youtube.com/watch"))! {
-                                    tempTitle = tab.title!
-                                    break
-                                }
-                            }
-                        }
-                    }
-
-                    if tempTitle == self.songTitle {
-                        return
-                    } else {
-                        self.songTitle = tempTitle
-                    }
-
-                    if let songTitle = self.songTitle?.ifNotEmpty {
-                        self.timer?.invalidate()
-                        self.timer = nil
-                        
-                        if (disableMarquee) {
-                            self.title = " " + songTitle
-                        } else {
-                            self.title = " " + songTitle + "     "
-                            self.timer = Timer.widgetTimer(every: 0.25) { [weak self] in self?.marquee() }
-                        }
-                        
-                        titleUpdated = true
-                    }
-                    if let _ = tempTitle.ifNotEmpty,
-                        let appPath = NSWorkspace.shared.urlForApplication(withBundleIdentifier: ident.rawValue)?.path {
-                        let image = NSWorkspace.shared.icon(forFile: appPath)
-                        image.size = self.iconSize
-                        self.image = image
-                        iconUpdated = true
-                    }
-                    break
-                }
+    /// The first running player with something to show. Only running apps get an AppleEvent, and each
+    /// browser window costs two events (all tab URLs, all tab titles) however many tabs it has.
+    private static func nowPlaying(_ players: [Player]) -> (title: String, player: Player)? {
+        let running = Set(NSWorkspace.shared.runningApplications.compactMap(\.bundleIdentifier))
+        for ident in players where running.contains(ident.rawValue) {
+            guard let app = SBApplication(bundleIdentifier: ident.rawValue) else { continue }
+            var title = ""
+            switch ident {
+            case .Spotify: title = (app as SpotifyApplication).title
+            case .iTunes: title = (app as iTunesApplication).title
+            case .Music: title = (app as MusicApplication).title
+            case .VOX: title = (app as VoxApplication).title
+            case .Safari:
+                let windows = (app as SafariApplication).windows?().compactMap { $0 as? SafariWindow } ?? []
+                title = browserTitle(windows.compactMap { $0.tabs?() }, titleKey: "name")
+            case .Chrome:
+                let windows = (app as GoogleChromeApplication).windows?().compactMap { $0 as? GoogleChromeWindow } ?? []
+                title = browserTitle(windows.compactMap { $0.tabs?() }, titleKey: "title")
             }
+            if !title.isEmpty { return (title, ident) }
         }
+        return nil
+    }
 
-        DispatchQueue.main.async {
-            if !iconUpdated {
-                self.image = nil
+    private static func browserTitle(_ tabLists: [SBElementArray], titleKey: String) -> String {
+        for tabs in tabLists {
+            guard let urls = tabs.value(forKey: "URL") as? [String], let index = urls.firstIndex(where: isMediaURL),
+                  let titles = tabs.value(forKey: titleKey) as? [String], titles.indices.contains(index) else { continue }
+            let title = titles[index]
+            if urls[index].hasPrefix("https://music.yandex.ru"), title.hasSuffix("на Яндекс.Музыке") { continue }
+            return title
+        }
+        return ""
+    }
+
+    private static func isMediaURL(_ url: String) -> Bool {
+        url.hasPrefix("https://music.yandex.ru") || url.hasPrefix("https://vk.com/audios") || url.hasPrefix("https://vk.com/music")
+            || url.hasPrefix("https://www.youtube.com/watch")
+    }
+
+    private func apply(title newTitle: String?, player: Player?) {
+        let title = newTitle ?? ""
+        guard title != (songTitle ?? "") else { return }
+        songTitle = title
+        timer?.invalidate()
+        timer = nil
+        if title.isEmpty {
+            self.title = ""
+            image = nil
+        } else {
+            if disableMarquee {
+                self.title = " " + title
+            } else {
+                self.title = " " + title + "     "
+                timer = Timer.widgetTimer(every: 0.25) { [weak self] in self?.marquee() }
             }
-
-            if !titleUpdated {
-                self.title = ""
+            if let player = player, let appPath = NSWorkspace.shared.urlForApplication(withBundleIdentifier: player.rawValue)?.path {
+                let icon = NSWorkspace.shared.icon(forFile: appPath)
+                icon.size = iconSize
+                image = icon
             }
             self.setPetShown(!titleUpdated)
         }
