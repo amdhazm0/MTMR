@@ -31,9 +31,19 @@ class ShellScriptTouchBarItem: CustomButtonTouchBarItem {
         fatalError("init(coder:) has not been implemented")
     }
     
+    /// Last output, so an unchanged result does not rebuild the title and redraw the Touch Bar.
+    private var lastResult: String?
+
     func refreshAndSchedule() {
         // Execute script and get result
         let scriptResult = execute(source)
+        if scriptResult == lastResult {
+            DispatchQueue.shellScriptQueue.asyncAfter(deadline: .now() + interval) { [weak self] in
+                self?.refreshAndSchedule()
+            }
+            return
+        }
+        lastResult = scriptResult
         var rawTitle: String, image: NSImage?
         var json: Bool
 
