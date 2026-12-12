@@ -382,7 +382,7 @@ Says "Good morning", "Good afternoon", "Good evening" or "Good night" with your 
 ```js
 {
   "type": "greeting",
-  "name": "Ahmed", // Optional: defaults to the first name of your Mac account
+  "name": "Sam", // Optional: defaults to the first name of your Mac account
   "language": "en", // Optional: "en" or "ar"
   "emoji": true // Optional: ☀️ 🌤 🌆 🌙 before the greeting
 }
