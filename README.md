@@ -91,7 +91,7 @@ The pre-installed configuration contains less or more than you'll probably want,
 - currency
 - weather
 - yandexWeather
-- inputsource
+- inputsource (`"style": "label"` shows a globe and a short name such as `EN`; `"labels": {"ar": "عربي", "arabic": "عربي"}` sets your own names by language code, or by a longer part of the layout's ID or name)
 - music (tap for pause, longTap for next)
 - dock (half-long click to open app, full-long click to kill app)
 - nightShift

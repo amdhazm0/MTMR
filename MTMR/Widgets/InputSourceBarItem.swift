@@ -11,8 +11,15 @@ import Cocoa
 class InputSourceBarItem: CustomButtonTouchBarItem {
     fileprivate var notificationCenter: CFNotificationCenter
     let buttonSize = NSSize(width: 21, height: 21)
+    /// Globe + short label instead of the layout's own icon.
+    private let labelStyle: Bool
+    /// Language code (or layout ID / name fragment) -> label, e.g. ["ar": "عربي"].
+    private let labels: [String: String]
+    private var shownLabel: String?
 
-    init(identifier: NSTouchBarItem.Identifier) {
+    init(identifier: NSTouchBarItem.Identifier, labelStyle: Bool = false, labels: [String: String] = [:]) {
+        self.labelStyle = labelStyle
+        self.labels = labels
         notificationCenter = CFNotificationCenterGetDistributedCenter()
         super.init(identifier: identifier, title: "⏳")
         showLoadingPlaceholder()
@@ -35,6 +42,17 @@ class InputSourceBarItem: CustomButtonTouchBarItem {
 
     @objc public func textInputSourceDidChange() {
         let currentSource = TISCopyCurrentKeyboardInputSource().takeUnretainedValue()
+        if labelStyle {
+            let label = Self.label(for: currentSource, labels: labels)
+            guard label != shownLabel else { return }
+            shownLabel = label
+            if image == nil, let globe = NSImage(systemSymbolName: "globe", accessibilityDescription: nil) {
+                globe.isTemplate = true
+                image = globe.withSymbolConfiguration(.init(pointSize: 15, weight: .regular)) ?? globe
+            }
+            title = label
+            return
+        }
 
         var iconImage: NSImage?
 
@@ -52,6 +70,22 @@ class InputSourceBarItem: CustomButtonTouchBarItem {
         } else {
             title = currentSource.name
         }
+    }
+
+    /// A user label if one matches the layout's language, ID or name; else the language code, e.g. "EN".
+    static func label(for source: TISInputSource, labels: [String: String]) -> String {
+        let id = source.id.lowercased()
+        let name = source.name.lowercased()
+        // Custom layouts can list many unrelated languages, so only the first one counts.
+        let language = (source.sourceLanguages.first ?? "").lowercased()
+        for (key, label) in labels {
+            let key = key.lowercased()
+            // Short keys ("ar") match the language code only: as text they would match "keyboard".
+            if language == key || language.hasPrefix(key + "-") { return label }
+            if key.count > 2, id.contains(key) || name.contains(key) { return label }
+        }
+        let code = language.split(separator: "-").first.map(String.init) ?? ""
+        return code.isEmpty ? source.name : code.uppercased()
     }
 
     @objc private func switchInputSource() {

@@ -184,7 +184,7 @@ enum ItemType: Decodable {
     case weather(interval: Double, units: String, api_key: String, icon_type: String)
     case yandexWeather(interval: Double)
     case currency(interval: Double, from: String, to: String, full: Bool)
-    case inputsource
+    case inputsource(labelStyle: Bool, labels: [String: String])
     case music(interval: Double, disableMarquee: Bool)
     case group(items: [BarItemDefinition], showsIcon: Bool)
     case nightShift
@@ -234,6 +234,7 @@ enum ItemType: Decodable {
         case volumes
         case device
         case style
+        case labels
     }
 
     enum ItemTypeRaw: String, Decodable {
@@ -343,7 +344,10 @@ enum ItemType: Decodable {
             self = .currency(interval: interval, from: from, to: to, full: full)
 
         case .inputsource:
-            self = .inputsource
+            // "style": "label" shows a globe and a short label (e.g. "EN") instead of the layout's flag icon.
+            let style = try container.decodeIfPresent(String.self, forKey: .style)
+            let labels = try container.decodeIfPresent([String: String].self, forKey: .labels) ?? [:]
+            self = .inputsource(labelStyle: style == "label", labels: labels)
 
         case .music:
             let interval = try container.decodeIfPresent(Double.self, forKey: .refreshInterval) ?? 5.0

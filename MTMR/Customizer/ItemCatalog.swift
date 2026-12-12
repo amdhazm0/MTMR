@@ -107,7 +107,12 @@ enum ItemCatalog {
         button("dnd", "Do Not Disturb", "moon", "Toggles Do Not Disturb."),
         button("nightShift", "Night Shift", "sun.haze", "Toggles Night Shift."),
         button("darkMode", "Dark Mode", "circle.lefthalf.filled", "Toggles the system appearance."),
-        button("inputsource", "Input Source", "keyboard", "Shows the current keyboard layout; tap to switch."),
+        ItemTypeInfo(
+            type: "inputsource", displayName: "Input Source", category: .buttons, symbolName: "keyboard",
+            summary: "Shows the current keyboard layout; tap to switch.",
+            fields: [choice("style", "Show as", ["icon", "label"], "Icon: the layout's flag. Label: a globe and a short name such as EN.", "icon")],
+            supportsActions: false, defaultJSON: obj("inputsource")
+        ),
         ItemTypeInfo(
             type: "sidecar", displayName: "iPad Display (Sidecar)", category: .buttons, symbolName: "ipad.landscape",
             summary: "Connects an iPad as an external display, or disconnects it.",

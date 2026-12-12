@@ -368,3 +368,5 @@
 "  not connected" = "  not connected";
 " (not paired)" = " (not paired)";
 "option.icon" = "icon";
+"Icon: the layout's flag. Label: a globe and a short name such as EN." = "Icon: the layout's flag. Label: a globe and a short name such as EN.";
+"option.label" = "label";
