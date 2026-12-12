@@ -151,6 +151,16 @@ enum ItemCatalog {
             supportsActions: true, defaultJSON: obj("timeButton")
         ),
         ItemTypeInfo(
+            type: "greeting", displayName: "Greeting", category: .widgets, symbolName: "hand.wave",
+            summary: "Says good morning, afternoon, evening or night with your name.",
+            fields: [
+                text("name", "Name", nil, "Empty uses the first name of your Mac account.", nil),
+                choice("language", "Language", ["en", "ar"], "Language of the greeting.", "en"),
+                bool("emoji", "Emoji", "Shows a sun or moon before the greeting.", true),
+            ],
+            supportsActions: true, defaultJSON: obj("greeting")
+        ),
+        ItemTypeInfo(
             type: "bluetoothBattery", displayName: "Bluetooth Battery", category: .widgets, symbolName: "computermouse",
             summary: "Shows the battery of a Bluetooth device such as a mouse or keyboard. Hidden while it is not connected.",
             fields: [FieldSpec(key: "device", label: "Device", kind: .bluetoothDevice(airPods: false), help: nil, defaultValue: nil)],

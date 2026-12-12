@@ -368,3 +368,12 @@
 "  not connected" = "  not connected";
 " (not paired)" = " (not paired)";
 "option.icon" = "icon";
+"Greeting" = "Greeting";
+"Says good morning, afternoon, evening or night with your name." = "Says good morning, afternoon, evening or night with your name.";
+"Empty uses the first name of your Mac account." = "Empty uses the first name of your Mac account.";
+"Language of the greeting." = "Language of the greeting.";
+"Emoji" = "Emoji";
+"Shows a sun or moon before the greeting." = "Shows a sun or moon before the greeting.";
+"option.en" = "English";
+"option.ar" = "Arabic";
+"Name" = "Name";

@@ -173,6 +173,7 @@ enum ItemType: Decodable {
     case appleScriptTitledButton(source: SourceProtocol, refreshInterval: Double, alternativeImages: [String: SourceProtocol])
     case shellScriptTitledButton(source: SourceProtocol, refreshInterval: Double)
     case timeButton(formatTemplate: String, timeZone: String?, locale: String?)
+    case greeting(name: String?, language: String, emoji: Bool)
     case battery
     case cpu(refreshInterval: Double)
     case codexToday(refreshInterval: Double)
@@ -234,6 +235,9 @@ enum ItemType: Decodable {
         case volumes
         case device
         case style
+        case name
+        case language
+        case emoji
     }
 
     enum ItemTypeRaw: String, Decodable {
@@ -241,6 +245,7 @@ enum ItemType: Decodable {
         case appleScriptTitledButton
         case shellScriptTitledButton
         case timeButton
+        case greeting
         case battery
         case cpu
         case codexToday
@@ -292,6 +297,12 @@ enum ItemType: Decodable {
             let timeZone = try container.decodeIfPresent(String.self, forKey: .timeZone) ?? nil
             let locale = try container.decodeIfPresent(String.self, forKey: .locale) ?? nil
             self = .timeButton(formatTemplate: template, timeZone: timeZone, locale: locale)
+
+        case .greeting:
+            let name = try container.decodeIfPresent(String.self, forKey: .name)
+            let language = try container.decodeIfPresent(String.self, forKey: .language) ?? "en"
+            let emoji = try container.decodeIfPresent(Bool.self, forKey: .emoji) ?? true
+            self = .greeting(name: name, language: language, emoji: emoji)
 
         case .battery:
             self = .battery

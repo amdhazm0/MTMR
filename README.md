@@ -86,6 +86,7 @@ The pre-installed configuration contains less or more than you'll probably want,
 > Native Plugins
 
 - timeButton
+- greeting
 - battery
 - cpu
 - currency
@@ -335,6 +336,19 @@ A group can also be closed with this button:
   "formatTemplate": "dd HH:mm",
   "locale": "en_GB",
   "timeZone": "UTC"
+}
+```
+
+#### `greeting`
+
+Says "Good morning", "Good afternoon", "Good evening" or "Good night" with your name, by time of day (5:00, 12:00, 17:00, 22:00). It updates only when the period changes.
+
+```js
+{
+  "type": "greeting",
+  "name": "Ahmed", // Optional: defaults to the first name of your Mac account
+  "language": "en", // Optional: "en" or "ar"
+  "emoji": true // Optional: ☀️ 🌤 🌆 🌙 before the greeting
 }
 ```
 

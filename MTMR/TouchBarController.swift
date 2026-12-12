@@ -28,6 +28,8 @@ extension ItemType {
             return "com.toxblh.mtmr.shellScriptButton."
         case .timeButton(formatTemplate: _, timeZone: _, locale: _):
             return "com.toxblh.mtmr.timeButton."
+        case .greeting:
+            return "com.toxblh.mtmr.greeting."
         case .battery:
             return "com.toxblh.mtmr.battery."
         case .cpu(refreshInterval: _):
@@ -471,6 +473,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
             barItem = ShellScriptTouchBarItem(identifier: identifier, source: source, interval: interval)
         case let .timeButton(formatTemplate: template, timeZone: timeZone, locale: locale):
             barItem = TimeTouchBarItem(identifier: identifier, formatTemplate: template, timeZone: timeZone, locale: locale)
+        case let .greeting(name: name, language: language, emoji: emoji):
+            barItem = GreetingBarItem(identifier: identifier, name: name, language: GreetingBarItem.Language(rawValue: language) ?? .en, emoji: emoji)
         case .battery:
             barItem = BatteryBarItem(identifier: identifier)
         case let .cpu(refreshInterval: refreshInterval):
