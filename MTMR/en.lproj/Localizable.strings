@@ -403,3 +403,9 @@
 "Press Return" = "Press Return";
 "Presses Return after the text, e.g. to run a terminal command." = "Presses Return after the text, e.g. to run a terminal command.";
 "Text" = "Text";
+"Load Preset" = "Load Preset";
+"Default" = "Default";
+"Developer" = "Developer";
+"Replace your Touch Bar with the %@ preset?" = "Replace your Touch Bar with the %@ preset?";
+"Your current preset is saved as items.backup.json next to items.json." = "Your current preset is saved as items.backup.json next to items.json.";
+"Replace" = "Replace";

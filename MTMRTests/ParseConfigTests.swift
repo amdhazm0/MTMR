@@ -210,4 +210,13 @@ class ParseConfig: XCTestCase {
             return
         }
     }
+
+    func testBundledPresetsDecode() throws {
+        let folder = URL(fileURLWithPath: #file).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("MTMR")
+        for name in ["defaultPreset", "developerPreset"] {
+            let data = try Data(contentsOf: folder.appendingPathComponent("\(name).json"))
+            let items = try JSONDecoder().decode([BarItemDefinition].self, from: data)
+            XCTAssertFalse(items.isEmpty, name)
+        }
+    }
 }

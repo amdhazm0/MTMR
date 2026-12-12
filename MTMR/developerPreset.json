@@ -1,0 +1,933 @@
+[
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "play.fill"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 96,
+        "modifiers": [
+          "control"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$",
+    "background": "#1D5C45"
+  },
+  {
+    "type": "group",
+    "align": "left",
+    "style": "icon",
+    "width": 50,
+    "image": {
+      "systemName": "ladybug"
+    },
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$",
+    "actions": [
+      {
+        "trigger": "longTap",
+        "action": "keyCombo",
+        "keycode": 96,
+        "modifiers": []
+      }
+    ],
+    "items": [
+      {
+        "type": "close",
+        "align": "left",
+        "width": 44,
+        "bordered": false,
+        "image": {
+          "systemName": "xmark.circle.fill"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Start / Continue",
+        "align": "left",
+        "width": 150,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 96,
+            "modifiers": []
+          }
+        ],
+        "image": {
+          "systemName": "play.fill"
+        },
+        "background": "#1D5C45"
+      },
+      {
+        "type": "staticButton",
+        "title": "Over",
+        "align": "left",
+        "width": 96,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 109,
+            "modifiers": []
+          }
+        ],
+        "image": {
+          "systemName": "arrow.turn.down.right"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Into",
+        "align": "left",
+        "width": 96,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 103,
+            "modifiers": []
+          }
+        ],
+        "image": {
+          "systemName": "arrow.down.to.line"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Out",
+        "align": "left",
+        "width": 96,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 103,
+            "modifiers": [
+              "shift"
+            ]
+          }
+        ],
+        "image": {
+          "systemName": "arrow.up.to.line"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Breakpoint",
+        "align": "left",
+        "width": 130,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 101,
+            "modifiers": []
+          }
+        ],
+        "image": {
+          "systemName": "circle.fill"
+        },
+        "background": "#3C3489"
+      },
+      {
+        "type": "staticButton",
+        "title": "Stop",
+        "align": "right",
+        "width": 96,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 96,
+            "modifiers": [
+              "shift"
+            ]
+          }
+        ],
+        "image": {
+          "systemName": "stop.fill"
+        },
+        "background": "#712B13"
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "stop.fill"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 96,
+        "modifiers": [
+          "shift"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$",
+    "background": "#712B13"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "arrow.clockwise"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 96,
+        "modifiers": [
+          "shift",
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 10,
+    "bordered": false,
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "doc.text.magnifyingglass"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 35,
+        "modifiers": [
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "magnifyingglass"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 3,
+        "modifiers": [
+          "shift",
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "command"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 35,
+        "modifiers": [
+          "shift",
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 10,
+    "bordered": false,
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "square.and.arrow.down"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 1,
+        "modifiers": [
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "group",
+    "align": "left",
+    "style": "icon",
+    "width": 50,
+    "image": {
+      "systemName": "wand.and.stars"
+    },
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$",
+    "actions": [
+      {
+        "trigger": "longTap",
+        "action": "keyCombo",
+        "keycode": 3,
+        "modifiers": [
+          "shift",
+          "option"
+        ]
+      }
+    ],
+    "items": [
+      {
+        "type": "close",
+        "align": "left",
+        "width": 44,
+        "bordered": false,
+        "image": {
+          "systemName": "xmark.circle.fill"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Format",
+        "align": "left",
+        "width": 92,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 3,
+            "modifiers": [
+              "shift",
+              "option"
+            ]
+          }
+        ],
+        "image": {
+          "systemName": "wand.and.stars"
+        },
+        "background": "#1D5C45"
+      },
+      {
+        "type": "staticButton",
+        "title": "Definition",
+        "align": "left",
+        "width": 100,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 111,
+            "modifiers": []
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "References",
+        "align": "left",
+        "width": 108,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 111,
+            "modifiers": [
+              "shift"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Rename",
+        "align": "left",
+        "width": 84,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 120,
+            "modifiers": []
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Select next",
+        "align": "left",
+        "width": 104,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 2,
+            "modifiers": [
+              "command"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Line",
+        "align": "left",
+        "width": 74,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 126,
+            "modifiers": [
+              "option"
+            ]
+          }
+        ],
+        "image": {
+          "systemName": "arrow.up"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Line",
+        "align": "left",
+        "width": 74,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 125,
+            "modifiers": [
+              "option"
+            ]
+          }
+        ],
+        "image": {
+          "systemName": "arrow.down"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "Split",
+        "align": "right",
+        "width": 70,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 42,
+            "modifiers": [
+              "command"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "Sidebar",
+        "align": "right",
+        "width": 84,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyCombo",
+            "keycode": 11,
+            "modifiers": [
+              "command"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "text.bubble"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 44,
+        "modifiers": [
+          "command"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 10,
+    "bordered": false,
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "terminal"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 50,
+        "modifiers": [
+          "control"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 50,
+    "image": {
+      "systemName": "arrow.triangle.branch"
+    },
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 5,
+        "modifiers": [
+          "shift",
+          "control"
+        ]
+      }
+    ],
+    "matchAppId": "^(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "Ctrl+C",
+    "align": "left",
+    "width": 92,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 8,
+        "modifiers": [
+          "control"
+        ]
+      }
+    ],
+    "image": {
+      "systemName": "hand.raised.fill"
+    },
+    "background": "#712B13",
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "Clear",
+    "align": "left",
+    "width": 82,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 40,
+        "modifiers": [
+          "command"
+        ]
+      }
+    ],
+    "image": {
+      "systemName": "eraser"
+    },
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "Tab",
+    "align": "left",
+    "width": 70,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "keyCombo",
+        "keycode": 17,
+        "modifiers": [
+          "command"
+        ]
+      }
+    ],
+    "image": {
+      "systemName": "plus"
+    },
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "",
+    "align": "left",
+    "width": 10,
+    "bordered": false,
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "npm run dev",
+    "align": "left",
+    "width": 118,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "typeText",
+        "text": "npm run dev"
+      }
+    ],
+    "background": "#1D5C45",
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "git status",
+    "align": "left",
+    "width": 100,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "typeText",
+        "text": "git status"
+      }
+    ],
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "staticButton",
+    "title": "git pull",
+    "align": "left",
+    "width": 88,
+    "actions": [
+      {
+        "trigger": "singleTap",
+        "action": "typeText",
+        "text": "git pull"
+      }
+    ],
+    "matchAppId": "^(com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$"
+  },
+  {
+    "type": "greeting",
+    "align": "left",
+    "bordered": false,
+    "matchAppId": "^(?!(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium|com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$).*"
+  },
+  {
+    "type": "dock",
+    "align": "left",
+    "width": 300,
+    "autoResize": true,
+    "matchAppId": "^(?!(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium|com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$).*"
+  },
+  {
+    "type": "music",
+    "align": "center",
+    "width": 200,
+    "bordered": false,
+    "refreshInterval": 2,
+    "matchAppId": "^(?!(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium|com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$).*",
+    "pet": "cat",
+    "petHouse": true
+  },
+  {
+    "type": "group",
+    "align": "right",
+    "title": "fn",
+    "width": 52,
+    "items": [
+      {
+        "type": "close",
+        "align": "left",
+        "width": 44,
+        "bordered": false,
+        "image": {
+          "systemName": "xmark.circle.fill"
+        }
+      },
+      {
+        "type": "staticButton",
+        "title": "F1",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 122
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F2",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 120
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F3",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 99
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F4",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 118
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F5",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 96
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F6",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 97
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F7",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 98
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F8",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 100
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F9",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 101
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F10",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 109
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F11",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 103
+          }
+        ]
+      },
+      {
+        "type": "staticButton",
+        "title": "F12",
+        "width": 72,
+        "actions": [
+          {
+            "trigger": "singleTap",
+            "action": "keyPress",
+            "keycode": 111
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "align": "right",
+    "width": 78,
+    "type": "inputsource",
+    "style": "label"
+  },
+  {
+    "type": "group",
+    "align": "right",
+    "style": "icon",
+    "width": 48,
+    "image": {
+      "systemName": "chevron.left"
+    },
+    "items": [
+      {
+        "type": "close",
+        "align": "left",
+        "width": 44,
+        "bordered": false,
+        "image": {
+          "systemName": "xmark.circle.fill"
+        }
+      },
+      {
+        "type": "brightness",
+        "align": "left",
+        "width": 220,
+        "image": {
+          "systemName": "sun.max.fill"
+        }
+      },
+      {
+        "type": "keyboardBrightness",
+        "align": "left",
+        "width": 160,
+        "image": {
+          "systemName": "keyboard"
+        }
+      },
+      {
+        "type": "previous",
+        "align": "center",
+        "width": 72
+      },
+      {
+        "type": "play",
+        "align": "center",
+        "width": 72
+      },
+      {
+        "type": "next",
+        "align": "center",
+        "width": 72
+      },
+      {
+        "type": "mute",
+        "align": "right",
+        "width": 64
+      },
+      {
+        "type": "volume",
+        "align": "right",
+        "width": 220,
+        "image": {
+          "systemName": "speaker.wave.2.fill"
+        }
+      }
+    ]
+  },
+  {
+    "type": "battery",
+    "align": "right",
+    "bordered": false,
+    "matchAppId": "^(?!(com\\.google\\.antigravity-ide|com\\.microsoft\\.VSCode|com\\.todesktop\\.230313mzl4w4u92|com\\.vscodium|com\\.apple\\.Terminal|com\\.googlecode\\.iterm2|org\\.tabby|dev\\.warp\\.Warp-Stable|com\\.mitchellh\\.ghostty)$).*"
+  },
+  {
+    "type": "timeButton",
+    "align": "right",
+    "bordered": false,
+    "formatTemplate": "h:mm",
+    "locale": "en_US",
+    "width": 56
+  }
+]

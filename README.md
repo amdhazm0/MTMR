@@ -67,6 +67,22 @@ describes that JSON format. It is still supported for hand editing: use **Edit P
 the menu or the editor's *Advanced* section. Saving from the editor writes plain JSON; if your file
 contained comments, it is backed up once to `items.backup.json` first.
 
+### Ready-made presets
+
+**Load Preset** in the menu replaces your Touch Bar with a preset that ships with the app (your
+current one is kept as `items.backup.json`):
+
+- **Default**: the classic MTMR bar.
+- **Developer**: a greeting with your name, the Dock, music with a cat in its house, an `fn` group,
+  the keyboard language, a controls group, battery and clock. In VS Code, Cursor, VSCodium and
+  Antigravity it turns into run, debug, stop, restart, quick open, search, command palette, save,
+  code actions, comment, terminal and git buttons. In Terminal, iTerm2, Tabby, Warp and Ghostty it
+  shows Ctrl+C, Clear, New tab and buttons that type `npm run dev`, `git status` and `git pull`.
+
+Then change what you like in **Customize Touch Bar…**: your name in the greeting, the pet (cat, dog,
+dino or none) and its house, the commands, and so on. **Native Touch Bar while typing** in the menu
+shows the app's own Touch Bar while a text field has focus.
+
 The pre-installed configuration contains less or more than you'll probably want, try to configure:
 
 ## Built-in button types:

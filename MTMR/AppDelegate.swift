@@ -76,6 +76,53 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return item
     }
 
+    /// Presets shipped in the app bundle: menu title (a Localizable.strings key) and resource name.
+    private static let bundledPresets: [(title: String, resource: String)] = [
+        ("Default", "defaultPreset"),
+        ("Developer", "developerPreset"),
+    ]
+
+    private func presetsMenuItem() -> NSMenuItem {
+        let submenu = NSMenu()
+        for preset in Self.bundledPresets {
+            let item = NSMenuItem(title: L10n.tr(preset.title), action: #selector(loadBundledPreset(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = preset.resource
+            submenu.addItem(item)
+        }
+        let item = NSMenuItem(title: NSLocalizedString("Load Preset", bundle: L10n.bundle, comment: "Status menu: submenu of presets shipped with the app"), action: nil, keyEquivalent: "")
+        item.submenu = submenu
+        return item
+    }
+
+    /// Replaces items.json with a preset from the bundle after asking; the old file is kept as items.backup.json.
+    @objc func loadBundledPreset(_ sender: NSMenuItem) {
+        guard let resource = sender.representedObject as? String,
+              let source = Bundle.main.url(forResource: resource, withExtension: "json") else { return }
+        let alert = NSAlert()
+        alert.messageText = String(format: NSLocalizedString("Replace your Touch Bar with the %@ preset?", bundle: L10n.bundle, comment: "Load preset alert; %@ = preset name"), sender.title)
+        alert.informativeText = NSLocalizedString("Your current preset is saved as items.backup.json next to items.json.", bundle: L10n.bundle, comment: "Load preset alert")
+        alert.addButton(withTitle: NSLocalizedString("Replace", bundle: L10n.bundle, comment: "Load preset alert button"))
+        alert.addButton(withTitle: NSLocalizedString("Cancel", bundle: L10n.bundle, comment: "Load preset alert button"))
+        NSApp.activate(ignoringOtherApps: true)
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+
+        let fileManager = FileManager.default
+        let target = URL(fileURLWithPath: standardConfigPath)
+        let backup = target.deletingLastPathComponent().appendingPathComponent("items.backup.json")
+        do {
+            if fileManager.fileExists(atPath: target.path) {
+                if fileManager.fileExists(atPath: backup.path) { try fileManager.removeItem(at: backup) }
+                try fileManager.copyItem(at: target, to: backup)
+            }
+            try Data(contentsOf: source).write(to: target, options: .atomic)
+        } catch {
+            NSLog("MTMR: loading preset \(resource) failed: \(error)")
+            return
+        }
+        TouchBarController.shared.reloadPreset(path: target.path)
+    }
+
     func applicationShouldTerminate(_: NSApplication) -> NSApplication.TerminateReply {
         CustomizerWindowController.confirmTermination()
     }
@@ -252,6 +299,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(withTitle: NSLocalizedString("Customize Touch Bar…", bundle: L10n.bundle, comment: "Status menu"), action: #selector(openCustomizer(_:)), keyEquivalent: ",")
         menu.addItem(withTitle: NSLocalizedString("Edit Preset File…", bundle: L10n.bundle, comment: "Status menu"), action: #selector(openPreferences(_:)), keyEquivalent: "")
         menu.addItem(withTitle: NSLocalizedString("Open preset", bundle: L10n.bundle, comment: "Status menu"), action: #selector(openPreset(_:)), keyEquivalent: "O")
+        menu.addItem(presetsMenuItem())
         menu.addItem(withTitle: NSLocalizedString("Check for Updates...", bundle: L10n.bundle, comment: "Status menu"), action: #selector(SPUStandardUpdaterController.checkForUpdates(_:)), keyEquivalent: "").target = updaterController
 
         menu.addItem(NSMenuItem.separator())

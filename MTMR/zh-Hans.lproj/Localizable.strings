@@ -403,3 +403,9 @@
 "Press Return" = "按回车";
 "Presses Return after the text, e.g. to run a terminal command." = "输入后按回车，例如运行终端命令。";
 "Text" = "文字";
+"Load Preset" = "载入预设";
+"Default" = "默认";
+"Developer" = "开发者";
+"Replace your Touch Bar with the %@ preset?" = "用“%@”预设替换你的 Touch Bar？";
+"Your current preset is saved as items.backup.json next to items.json." = "当前预设会保存为 items.json 旁边的 items.backup.json。";
+"Replace" = "替换";
