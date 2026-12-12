@@ -292,7 +292,8 @@ class MusicBarItem: CustomButtonTouchBarItem {
 
     private func apply(title newTitle: String?, player: Player?) {
         let title = newTitle ?? ""
-        guard title != (songTitle ?? "") else { return }
+        // nil until the first poll, so "nothing playing" at launch still clears the loading placeholder.
+        if let current = songTitle, current == title { return }
         songTitle = title
         timer?.invalidate()
         timer = nil
