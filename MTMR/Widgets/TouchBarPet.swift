@@ -6,8 +6,10 @@
 //  while nothing plays). It falls asleep when the Mac has been idle for a while, wakes on input, and
 //  hops when tapped.
 //
-//  Cost: walking, the leg frames and the z's are Core Animation animations, played by the render
-//  server. MTMR itself only checks the idle time every few seconds while the pet is shown.
+//  Cost: the pet moves in pixel-art steps, 6 times a second, and only while it is on screen. A
+//  smooth Core Animation walk looked nicer but made the Touch Bar server redraw at full frame rate
+//  (about 7% of a core on an M1); 6 steps a second cost a fraction of that. Asleep, it updates once
+//  a second (the z's), and the Mac's idle time is checked every 5 s.
 //
 
 import Cocoa
@@ -148,19 +150,24 @@ enum PetSprite {
 final class TouchBarPetView: NSView {
     /// Mac idle time (no keyboard, mouse or trackpad input) after which the pet sleeps.
     var sleepAfter: TimeInterval = 60
-    private let kind: PetKind
+    /// Walking steps per second; each step moves `stepLength` points and swaps the legs.
+    static let stepsPerSecond: Double = 6
+    static let stepLength: CGFloat = 3
+
     private let petLayer = CALayer()
     private let zLayer = CATextLayer()
     private let walkFrames: [CGImage]
     private let sleepFrame: CGImage?
+    private var stepTimer: Timer?
     private var idleTimer: Timer?
     private var isSleeping = false
-    private var walkWidth: CGFloat = 0
-    /// Points per second.
-    private let speed: CGFloat = 18
+    private var x: CGFloat = 0
+    private var direction: CGFloat = 1
+    private var step = 0
+    /// Remaining hop heights, one per step.
+    private var hop: [CGFloat] = []
 
     init(kind: PetKind) {
-        self.kind = kind
         walkFrames = [kind.walkA, kind.walkB].compactMap { PetSprite.image($0, body: kind.body) }
         sleepFrame = PetSprite.image(kind.sleep, body: kind.body)
         super.init(frame: .zero)
@@ -172,6 +179,7 @@ final class TouchBarPetView: NSView {
         petLayer.contentsScale = 2
         petLayer.magnificationFilter = .nearest
         petLayer.contents = walkFrames.first
+        petLayer.actions = Self.noAnimations
         layer?.addSublayer(petLayer)
 
         zLayer.string = "z Z"
@@ -182,6 +190,7 @@ final class TouchBarPetView: NSView {
         zLayer.bounds = CGRect(x: 0, y: 0, width: 24, height: 12)
         zLayer.anchorPoint = .zero
         zLayer.isHidden = true
+        zLayer.actions = Self.noAnimations
         layer?.addSublayer(zLayer)
     }
 
@@ -189,14 +198,17 @@ final class TouchBarPetView: NSView {
         fatalError("init(coder:) has not been implemented")
     }
 
+    /// Every change is a jump to the next pixel-art frame: no implicit animations.
+    private static let noAnimations: [String: CAAction] = [
+        "position": NSNull(), "contents": NSNull(), "transform": NSNull(), "hidden": NSNull(), "opacity": NSNull(),
+    ]
+
     override func hitTest(_: NSPoint) -> NSView? { nil }
 
     override func layout() {
         super.layout()
-        let width = max(0, bounds.width - PetSprite.pointSize.width)
-        guard width != walkWidth else { return }
-        walkWidth = width
-        if !isHidden, window != nil { restart() }
+        x = min(max(x, minX), maxX)
+        draw()
     }
 
     override func viewDidMoveToWindow() {
@@ -214,31 +226,64 @@ final class TouchBarPetView: NSView {
         updateRunning()
     }
 
+    private var minX: CGFloat { PetSprite.pointSize.width / 2 }
+    private var maxX: CGFloat { max(minX, bounds.width - PetSprite.pointSize.width / 2) }
+
     private func updateRunning() {
         if window != nil, !isHiddenOrHasHiddenAncestor {
-            restart()
             if idleTimer == nil {
                 idleTimer = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.checkIdle() }
                 idleTimer?.tolerance = 2
             }
+            if Self.secondsSinceInput >= sleepAfter { fallAsleep() } else { startTicking() }
         } else {
             idleTimer?.invalidate()
             idleTimer = nil
-            petLayer.removeAllAnimations()
-            zLayer.removeAllAnimations()
+            stepTimer?.invalidate()
+            stepTimer = nil
         }
+    }
+
+    private func startTicking() {
+        stepTimer?.invalidate()
+        let interval = isSleeping ? 1 : 1 / Self.stepsPerSecond
+        stepTimer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in self?.tick() }
+        stepTimer?.tolerance = interval / 5
+    }
+
+    private func tick() {
+        step += 1
+        if isSleeping {
+            zLayer.opacity = step % 2 == 0 ? 1 : 0.35
+            return
+        }
+        if hop.isEmpty {
+            x += direction * Self.stepLength
+            if x >= maxX { x = maxX; direction = -1 }
+            if x <= minX { x = minX; direction = 1 }
+        }
+        draw()
+    }
+
+    private func draw() {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        let lift = hop.isEmpty ? 0 : hop.removeFirst()
+        petLayer.position = CGPoint(x: x, y: 2 + lift)
+        petLayer.transform = direction < 0 ? CATransform3DMakeScale(-1, 1, 1) : CATransform3DIdentity
+        if isSleeping {
+            petLayer.contents = sleepFrame
+        } else if !walkFrames.isEmpty {
+            petLayer.contents = walkFrames[step % walkFrames.count]
+        }
+        CATransaction.commit()
     }
 
     /// Hop and wake up. Called on a tap.
     func react() {
         if isSleeping { wake() }
-        let hop = CAKeyframeAnimation(keyPath: "position.y")
-        hop.values = [0, 5, 0, 3, 0]
-        hop.keyTimes = [0, 0.25, 0.5, 0.75, 1]
-        hop.isAdditive = true
-        hop.duration = 0.6
-        hop.timingFunctions = Array(repeating: CAMediaTimingFunction(name: .easeOut), count: 4)
-        petLayer.add(hop, forKey: "hop")
+        hop = [3, 5, 3, 0, 2, 0]
+        draw()
     }
 
     private static var secondsSinceInput: TimeInterval {
@@ -255,92 +300,27 @@ final class TouchBarPetView: NSView {
     }
 
     private func fallAsleep() {
+        guard !isSleeping else { return }
         isSleeping = true
-        freezeWalkPosition()
-        petLayer.removeAnimation(forKey: "walk")
-        petLayer.removeAnimation(forKey: "legs")
-        // A stretch first: squash and stretch once, then lie down.
-        let stretch = CAKeyframeAnimation(keyPath: "transform.scale.y")
-        stretch.values = [1, 0.8, 1.15, 1]
-        stretch.duration = 0.8
-        petLayer.add(stretch, forKey: "stretch")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) { [weak self] in
-            guard let self = self, self.isSleeping else { return }
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            self.petLayer.contents = self.sleepFrame
-            let facingLeft = (self.petLayer.value(forKeyPath: "transform.scale.x") as? CGFloat ?? 1) < 0
-            let x = self.petLayer.position.x + (facingLeft ? -PetSprite.pointSize.width / 2 - 2 : PetSprite.pointSize.width / 2 - 6)
-            self.zLayer.position = CGPoint(x: x, y: 16)
-            self.zLayer.isHidden = false
-            CATransaction.commit()
-            let float = CABasicAnimation(keyPath: "opacity")
-            float.fromValue = 0.2
-            float.toValue = 1
-            float.duration = 1.2
-            float.autoreverses = true
-            float.repeatCount = .infinity
-            self.zLayer.add(float, forKey: "z")
-        }
+        hop = []
+        draw()
+        let zX = x + (direction < 0 ? -PetSprite.pointSize.width / 2 - 2 : PetSprite.pointSize.width / 2 - 6)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        zLayer.position = CGPoint(x: zX, y: 16)
+        zLayer.isHidden = false
+        CATransaction.commit()
+        startTicking()
     }
 
     private func wake() {
+        guard isSleeping else { return }
         isSleeping = false
-        zLayer.removeAllAnimations()
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
         zLayer.isHidden = true
-        restart(fromCurrentPosition: true)
-    }
-
-    /// Copies where the walk animation has the pet right now into the model layer.
-    private func freezeWalkPosition() {
-        guard let presentation = petLayer.presentation() else { return }
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        petLayer.position = presentation.position
-        petLayer.transform = presentation.transform
         CATransaction.commit()
-    }
-
-    private func restart(fromCurrentPosition: Bool = false) {
-        guard !isSleeping else { return }
-        let minX = PetSprite.pointSize.width / 2
-        let maxX = minX + walkWidth
-        let start = fromCurrentPosition ? min(max(petLayer.position.x, minX), maxX) : minX
-        CATransaction.begin()
-        CATransaction.setDisableActions(true)
-        petLayer.contents = walkFrames.first
-        petLayer.position = CGPoint(x: start, y: 2)
-        petLayer.transform = CATransform3DIdentity
-        CATransaction.commit()
-        petLayer.removeAnimation(forKey: "walk")
-        petLayer.removeAnimation(forKey: "legs")
-
-        if walkFrames.count > 1 {
-            let legs = CAKeyframeAnimation(keyPath: "contents")
-            legs.values = walkFrames
-            legs.keyTimes = [0, 0.5, 1]
-            legs.calculationMode = .discrete
-            legs.duration = 0.5
-            legs.repeatCount = .infinity
-            petLayer.add(legs, forKey: "legs")
-        }
-        guard walkWidth > 4 else { return }
-
-        // There and back again: x goes min -> max -> min while the sprite faces the way it walks.
-        let leg = Double(walkWidth / speed)
-        let x = CAKeyframeAnimation(keyPath: "position.x")
-        x.values = [minX, maxX, minX]
-        x.keyTimes = [0, 0.5, 1]
-        let flip = CAKeyframeAnimation(keyPath: "transform")
-        flip.values = [CATransform3DIdentity, CATransform3DMakeScale(-1, 1, 1)].map { NSValue(caTransform3D: $0) }
-        flip.keyTimes = [0, 0.5, 1]
-        flip.calculationMode = .discrete
-        let walk = CAAnimationGroup()
-        walk.animations = [x, flip]
-        walk.duration = 2 * leg
-        walk.repeatCount = .infinity
-        // Start the loop where the pet stands (walking right), so waking up does not jump.
-        walk.timeOffset = Double((start - minX) / max(walkWidth, 1)) * leg
-        petLayer.add(walk, forKey: "walk")
+        draw()
+        startTicking()
     }
 }
