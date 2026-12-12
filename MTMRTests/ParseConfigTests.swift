@@ -1,4 +1,5 @@
 import XCTest
+import ImageIO
 
 class ParseConfig: XCTestCase {
     func testButtonNoAction() {
@@ -132,5 +133,44 @@ class ParseConfig: XCTestCase {
             XCTFail()
             return
         }
+    }
+
+    func testAnimatedImageDecodes() {
+        let fixture = """
+            [ { "type": "animatedImage", "source": { "filePath": "~/a.gif" }, "width": 60 } ]
+        """.data(using: .utf8)!
+        let result = try? JSONDecoder().decode([BarItemDefinition].self, from: fixture)
+        guard case .animatedImage(source: _)? = result?.first?.type else {
+            XCTFail("decoded as \(String(describing: result?.first?.type))")
+            return
+        }
+    }
+
+    func testAnimatedImageReadsGIFTiming() throws {
+        // 3 frames, 120x40 px, delays 0.05 / 0.2 / 0 (0 plays as 0.1 s, as in browsers), loop forever.
+        let data = NSMutableData()
+        let destination = try XCTUnwrap(CGImageDestinationCreateWithData(data, "com.compuserve.gif" as CFString, 3, nil))
+        CGImageDestinationSetProperties(destination, [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFLoopCount: 0]] as CFDictionary)
+        for delay in [0.05, 0.2, 0] {
+            let context = try XCTUnwrap(CGContext(data: nil, width: 120, height: 40, bitsPerComponent: 8, bytesPerRow: 0,
+                                                  space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+            context.setFillColor(CGColor(gray: delay, alpha: 1))
+            context.fill(CGRect(x: 0, y: 0, width: 120, height: 40))
+            CGImageDestinationAddImage(destination, try XCTUnwrap(context.makeImage()),
+                                       [kCGImagePropertyGIFDictionary: [kCGImagePropertyGIFDelayTime: delay]] as CFDictionary)
+        }
+        XCTAssertTrue(CGImageDestinationFinalize(destination))
+
+        let animation = try XCTUnwrap(AnimatedImage(data: data as Data))
+        XCTAssertEqual(animation.frames.count, 3)
+        XCTAssertEqual(animation.delays[0], 0.05, accuracy: 0.001)
+        XCTAssertEqual(animation.delays[1], 0.2, accuracy: 0.001)
+        XCTAssertEqual(animation.delays[2], 0.1, accuracy: 0.001)
+        XCTAssertEqual(animation.loopCount, 0)
+        XCTAssertEqual(animation.pointSize, NSSize(width: 60, height: 20)) // under 60 px tall: kept, shown at 2x
+
+        let small = try XCTUnwrap(AnimatedImage(data: data as Data, maxPixelHeight: 20))
+        XCTAssertEqual(small.pointSize, NSSize(width: 30, height: 10)) // downsampled to 20 px tall
+        XCTAssertNil(AnimatedImage(data: Data("not an image".utf8)))
     }
 }

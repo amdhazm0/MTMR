@@ -198,6 +198,7 @@ enum ItemType: Decodable {
     case airpodsBattery(device: String)
     case swipe(direction: String, fingers: Int, minOffset: Float, sourceApple: SourceProtocol?, sourceBash: SourceProtocol?)
     case upnext(from: Double, to: Double, maxToShow: Int, autoResize: Bool)
+    case animatedImage(source: SourceProtocol)
 
     private enum CodingKeys: String, CodingKey {
         case type
@@ -266,6 +267,7 @@ enum ItemType: Decodable {
         case airpodsBattery
         case swipe
         case upnext
+        case animatedImage
     }
 
     init(from decoder: Decoder) throws {
@@ -404,6 +406,10 @@ enum ItemType: Decodable {
             // refreshInterval is decoded (type-checked) but not forwarded to .upnext(...) - pre-existing behaviour, kept as is.
             _ = try container.decodeIfPresent(Double.self, forKey: .refreshInterval)
             self = .upnext(from: from, to: to, maxToShow: maxToShow, autoResize: autoResize)
+
+        case .animatedImage:
+            let source = try container.decode(Source.self, forKey: .source)
+            self = .animatedImage(source: source)
         }
     }
 }

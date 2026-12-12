@@ -123,6 +123,7 @@ The pre-installed configuration contains less or more than you'll probably want,
 - staticButton
 - appleScriptTitledButton
 - shellScriptTitledButton
+- animatedImage (plays a GIF)
 
 ### Codex preset
 
@@ -275,6 +276,25 @@ Example of "CPU load" button which also changes color based on load value (Note:
   "bordered": false
 }
 ```
+
+#### `animatedImage`
+
+Plays an animated GIF (APNG works too) with the frame timing stored in the file. It is a button like `staticButton`, so `width`, `align`, `bordered`, `background`, `matchAppId` and `actions` all work.
+
+```json
+{
+  "type": "animatedImage",
+  "source": { "filePath": "~/Pictures/cat.gif" },
+  "width": 60,
+  "bordered": false,
+  "actions": [{ "trigger": "singleTap", "action": "openUrl", "url": "https://github.com/Toxblh/MTMR" }]
+}
+```
+
+- `source`: `filePath` or `base64` of the image.
+- The animation loops as often as the file says (most GIFs loop forever).
+- Frames are scaled down to the Touch Bar height (30 pt) when the file is decoded and are played by Core Animation, so the animation itself costs MTMR almost no CPU. It stops while the item is not on screen.
+- Up to 500 frames are played. Leave out `title` and `image`: the animation is drawn in the middle of the button.
 
 ## Groups
 

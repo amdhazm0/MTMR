@@ -544,7 +544,7 @@ final class PresetDocumentTests: XCTestCase {
                         "mute", "previous", "play", "next", "sleep", "displaySleep", "exitTouchbar", "close"]
         let raw = ["staticButton", "appleScriptTitledButton", "shellScriptTitledButton", "timeButton", "battery", "cpu", "dock", "volume",
                    "brightness", "keyboardBrightness", "weather", "yandexWeather", "currency", "inputsource", "music", "group", "nightShift", "dnd", "pomodoro",
-                   "network", "darkMode", "sidecar", "eject", "bluetoothBattery", "airpodsBattery", "swipe", "upnext"]
+                   "network", "darkMode", "sidecar", "eject", "bluetoothBattery", "airpodsBattery", "swipe", "upnext", "animatedImage"]
         XCTAssertEqual(Set(ItemCatalog.all.map(\.type)), Set(builtIns + raw))
         for type in raw { XCTAssertNotNil(ItemType.ItemTypeRaw(rawValue: type), type) }
     }

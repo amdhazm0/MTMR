@@ -248,6 +248,14 @@ enum ItemCatalog {
             defaultJSON: obj("shellScriptTitledButton", ("source", .object(JSONObject(pairs: [("inline", .string("echo Hello"))]))))
         ),
 
+        ItemTypeInfo(
+            type: "animatedImage", displayName: "Animated Image", category: .custom, symbolName: "photo.stack",
+            summary: "Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions.",
+            fields: [scriptSource("source", "Image file", "GIF or APNG: a file path or base64 data.")],
+            supportsActions: true,
+            defaultJSON: obj("animatedImage", ("source", .object(JSONObject(pairs: [("filePath", .string("~/Pictures/animation.gif"))]))))
+        ),
+
         // MARK: Groups & gestures
         ItemTypeInfo(
             type: "group", displayName: "Group", category: .layout, symbolName: "rectangle.3.group",
