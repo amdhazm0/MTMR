@@ -229,6 +229,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
         let nativeBarWhileTyping = NSMenuItem(title: NSLocalizedString("Native Touch Bar while typing", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleNativeBarWhileTyping(_:)), keyEquivalent: "")
         nativeBarWhileTyping.state = AppSettings.nativeBarWhileTyping ? .on : .off
+        if AppSettings.nativeBarWhileTyping, !AXIsProcessTrusted() {
+            nativeBarWhileTyping.title = NSLocalizedString("Native Touch Bar while typing (needs Accessibility)", bundle: L10n.bundle, comment: "Status menu")
+        }
 
         let keepWhileTyping = NSMenuItem(title: NSLocalizedString("Keep MTMR while typing in current app", bundle: L10n.bundle, comment: "Status menu"), action: #selector(toggleKeepWhileTyping(_:)), keyEquivalent: "")
         keepWhileTyping.state = TouchBarController.shared.frontmostApplicationIdentifier.map { AppSettings.typingKeepAppIds.contains($0) } == true ? .on : .off

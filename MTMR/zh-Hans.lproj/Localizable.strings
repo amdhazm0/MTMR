@@ -380,3 +380,4 @@
 "option.dino" = "恐龙";
 "Native Touch Bar while typing" = "输入时显示应用自带的触控栏";
 "Keep MTMR while typing in current app" = "在当前应用中输入时保留 MTMR";
+"Native Touch Bar while typing (needs Accessibility)" = "输入时显示应用自带的触控栏（需要辅助功能权限）";
