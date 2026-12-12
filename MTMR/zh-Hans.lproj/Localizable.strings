@@ -383,3 +383,5 @@
 "Native Touch Bar while typing (needs Accessibility)" = "输入时显示应用自带的触控栏（需要辅助功能权限）";
 "Icon: the layout's flag. Label: a globe and a short name such as EN." = "图标：输入法自带的图标。标签：地球图标加简称，例如 EN。";
 "option.label" = "标签";
+"Pet house" = "宠物小屋";
+"Gives the pet a yard: a house, a food bowl, a ball, day and night." = "给宠物一个小院子：房子、食盆、球，还有白天和黑夜。";

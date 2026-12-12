@@ -19,11 +19,11 @@ enum PetKind: String, CaseIterable {
     case cat, dog, dino
 
     /// Sprite rows, 16 columns each. X body, D darker body, e eye, - closed eye, p nose or tongue.
-    fileprivate var walkA: [String] { sprites.walkA }
-    fileprivate var walkB: [String] { sprites.walkB }
-    fileprivate var sleep: [String] { sprites.sleep }
+    var walkA: [String] { sprites.walkA }
+    var walkB: [String] { sprites.walkB }
+    var sleep: [String] { sprites.sleep }
 
-    fileprivate var body: NSColor {
+    var body: NSColor {
         switch self {
         case .cat: return NSColor(srgbRed: 0.96, green: 0.64, blue: 0.38, alpha: 1)
         case .dog: return NSColor(srgbRed: 0.85, green: 0.70, blue: 0.55, alpha: 1)
@@ -120,34 +120,43 @@ enum PetSprite {
     static var pointSize: NSSize { NSSize(width: CGFloat(columns) * pixel, height: CGFloat(rows) * pixel) }
 
     static func image(_ rows: [String], body: NSColor) -> CGImage? {
-        let scale = Int(pixel * 2)
-        let width = columns * scale, height = self.rows * scale
-        guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+        let dark = body.blended(withFraction: 0.35, of: .black) ?? body
+        return render(rows, pixel: pixel, palette: [
+            "X": body, "D": dark, "e": NSColor(white: 0.1, alpha: 1), "-": NSColor(white: 0.1, alpha: 1),
+            "p": NSColor(srgbRed: 1, green: 0.56, blue: 0.64, alpha: 1),
+        ])
+    }
+
+    /// Any sprite: one character per pixel, `.` or an unknown character is transparent.
+    static func render(_ rows: [String], pixel: CGFloat, palette: [Character: NSColor]) -> CGImage? {
+        let scale = max(1, Int((pixel * 2).rounded()))
+        let columns = rows.map(\.count).max() ?? 0
+        let rowCount = rows.count
+        guard columns > 0, rowCount > 0,
+              let context = CGContext(data: nil, width: columns * scale, height: rowCount * scale, bitsPerComponent: 8, bytesPerRow: 0,
                                       space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
-        let dark = body.blended(withFraction: 0.35, of: .black) ?? body
-        for (row, line) in rows.prefix(self.rows).enumerated() {
-            for (column, character) in line.prefix(columns).enumerated() {
-                let color: NSColor?
-                switch character {
-                case "X": color = body
-                case "D": color = dark
-                case "e", "-": color = NSColor(white: 0.1, alpha: 1)
-                case "p": color = NSColor(srgbRed: 1, green: 0.56, blue: 0.64, alpha: 1)
-                default: color = nil
-                }
-                guard let fill = color else { continue }
+        for (row, line) in rows.enumerated() {
+            for (column, character) in line.enumerated() {
+                guard let fill = palette[character] else { continue }
                 context.setFillColor(fill.cgColor)
                 // Row 0 is the top of the sprite; CoreGraphics counts from the bottom.
-                context.fill(CGRect(x: column * scale, y: (self.rows - 1 - row) * scale, width: scale, height: scale))
+                context.fill(CGRect(x: column * scale, y: (rowCount - 1 - row) * scale, width: scale, height: scale))
             }
         }
         return context.makeImage()
     }
+
+}
+
+/// A pet view the music widget can show while nothing plays.
+protocol TouchBarPetScene: NSView {
+    /// Called on a tap.
+    func react()
 }
 
 /// The view that hosts the pet. It fills its superview and passes touches through to it.
-final class TouchBarPetView: NSView {
+final class TouchBarPetView: NSView, TouchBarPetScene {
     /// Mac idle time (no keyboard, mouse or trackpad input) after which the pet sleeps.
     var sleepAfter: TimeInterval = 60
     /// Walking steps per second; each step moves `stepLength` points and swaps the legs.
