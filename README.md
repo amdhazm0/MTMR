@@ -405,9 +405,12 @@ A group can also be closed with this button:
   "width": 80, // Optional
   "bordered": false, // Optional
   "refreshInterval": 2, // in seconds. Optional. Default 5 seconds
-  "disableMarquee": true // to disable marquee effect. Optional. Default false
+  "disableMarquee": true, // to disable marquee effect. Optional. Default false
+  "pet": "cat" // Optional: "cat", "dog" or "dino"
 },
 ```
+
+With `pet`, a small pixel-art pet walks back and forth in the widget while nothing plays. It stretches and falls asleep after a minute without keyboard, mouse or trackpad input, and wakes up when you use the Mac again. Tap it and it hops. When a track starts, the pet hides and the title comes back. The walking is done by Core Animation, so it costs MTMR almost no CPU. Give the widget a `width` (for example 200) so the pet has room to walk.
 
 #### `pomodoro`
 

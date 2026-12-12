@@ -372,3 +372,9 @@
 "Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions." = "Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions.";
 "Image file" = "Image file";
 "GIF or APNG: a file path or base64 data." = "GIF or APNG: a file path or base64 data.";
+"Pet" = "Pet";
+"A pixel pet walks here while nothing plays; tap it to make it hop." = "A pixel pet walks here while nothing plays; tap it to make it hop.";
+"option.none" = "none";
+"option.cat" = "cat";
+"option.dog" = "dog";
+"option.dino" = "dino";

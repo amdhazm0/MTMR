@@ -33,21 +33,42 @@ class MusicBarItem: CustomButtonTouchBarItem {
     private var songTitle: String?
     private var timer: Timer?
     private let iconSize = NSSize(width: 21, height: 21)
+    /// Shown in place of the title while nothing plays (`"pet": "cat"`).
+    private let petView: TouchBarPetView?
+    private lazy var petMinWidth: NSLayoutConstraint = {
+        let constraint = view.widthAnchor.constraint(greaterThanOrEqualToConstant: 120)
+        constraint.priority = .defaultHigh
+        return constraint
+    }()
 
-    
-    init(identifier: NSTouchBarItem.Identifier, interval: TimeInterval, disableMarquee: Bool) {
+    init(identifier: NSTouchBarItem.Identifier, interval: TimeInterval, disableMarquee: Bool, pet: PetKind? = nil) {
         self.interval = interval
         self.disableMarquee = disableMarquee
+        petView = pet.map { TouchBarPetView(kind: $0) }
 
         super.init(identifier: identifier, title: "⏳")
         showLoadingPlaceholder()
         isBordered = false
         
         actions = [
-            ItemAction(trigger: .singleTap) { [weak self] in self?.playPause() },
-            ItemAction(trigger: .doubleTap) { [weak self] in self?.previousTrack() },
-            ItemAction(trigger: .longTap) { [weak self] in self?.nextTrack() }
+            ItemAction(trigger: .singleTap) { [weak self] in
+                guard let self = self else { return }
+                if self.isPetShown { self.petView?.react() } else { self.playPause() }
+            },
+            ItemAction(trigger: .doubleTap) { [weak self] in
+                guard let self = self else { return }
+                if self.isPetShown { self.petView?.react() } else { self.previousTrack() }
+            },
+            ItemAction(trigger: .longTap) { [weak self] in
+                guard let self = self else { return }
+                if self.isPetShown { self.petView?.react() } else { self.nextTrack() }
+            }
         ]
+        if petView != nil {
+            petView?.isHidden = true
+            installPetView()
+            finishViewConfiguration = { [weak self] in self?.installPetView() }
+        }
 
         refreshAndSchedule()
     }
@@ -62,6 +83,27 @@ class MusicBarItem: CustomButtonTouchBarItem {
     }
 
     deinit { timer?.invalidate() }
+
+    private var isPetShown: Bool { petView.map { !$0.isHidden } ?? false }
+
+    private func installPetView() {
+        guard let petView = petView, petView.superview !== view else { return }
+        petView.removeFromSuperview()
+        petView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(petView)
+        NSLayoutConstraint.activate([
+            petView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            petView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            petView.topAnchor.constraint(equalTo: view.topAnchor),
+            petView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
+    }
+
+    private func setPetShown(_ shown: Bool) {
+        guard let petView = petView, petView.isHidden == shown else { return }
+        petMinWidth.isActive = shown
+        petView.isHidden = !shown
+    }
 
     required init?(coder _: NSCoder) {
         fatalError("init(coder:) has not been implemented")
@@ -316,6 +358,7 @@ class MusicBarItem: CustomButtonTouchBarItem {
             if !titleUpdated {
                 self.title = ""
             }
+            self.setPetShown(!titleUpdated)
         }
     }
 }

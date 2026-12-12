@@ -52,7 +52,7 @@ extension ItemType {
             return "com.toxblh.mtmr.currency"
         case .inputsource:
             return "com.toxblh.mtmr.inputsource."
-        case .music(interval: _):
+        case .music:
             return "com.toxblh.mtmr.music."
         case .group(items: _, showsIcon: _):
             return "com.toxblh.mtmr.groupBar."
@@ -517,8 +517,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
             barItem = CurrencyBarItem(identifier: identifier, interval: interval, from: from, to: to, full: full)
         case .inputsource:
             barItem = InputSourceBarItem(identifier: identifier)
-        case let .music(interval: interval, disableMarquee: disableMarquee):
-            barItem = MusicBarItem(identifier: identifier, interval: interval, disableMarquee: disableMarquee)
+        case let .music(interval: interval, disableMarquee: disableMarquee, pet: pet):
+            barItem = MusicBarItem(identifier: identifier, interval: interval, disableMarquee: disableMarquee, pet: pet)
         case let .group(items: items, showsIcon: showsIcon):
             barItem = GroupBarItem(identifier: identifier, items: items, showsIcon: showsIcon) { [weak self] identifier, definition in
                 self?.createItem(forIdentifier: identifier, definition: definition)
