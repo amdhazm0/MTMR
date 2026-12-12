@@ -130,7 +130,11 @@ enum ItemCatalog {
         ItemTypeInfo(
             type: "music", displayName: "Now Playing", category: .media, symbolName: "music.note",
             summary: "Shows the current track; tap pauses, long tap skips.",
-            fields: [refresh(5), bool("disableMarquee", "Disable marquee", "Turns off the scrolling title effect.", false)],
+            fields: [
+                refresh(5),
+                bool("disableMarquee", "Disable marquee", "Turns off the scrolling title effect.", false),
+                choice("pet", "Pet", ["none", "cat", "dog", "dino"], "A pixel pet walks here while nothing plays; tap it to make it hop.", "cat"),
+            ],
             supportsActions: true, defaultJSON: obj("music")
         ),
 
