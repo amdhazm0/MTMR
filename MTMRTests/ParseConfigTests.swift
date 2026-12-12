@@ -196,4 +196,18 @@ class ParseConfig: XCTestCase {
         XCTAssertEqual(GreetingBarItem.text(for: at(17), name: "", language: .en, emoji: false, calendar: calendar), "Good evening")
         XCTAssertEqual(GreetingBarItem.text(for: at(22), name: "Sam", language: .ar, emoji: false, calendar: calendar), "تصبح على خير يا Sam")
     }
+
+    func testTypeTextAction() {
+        let fixture = """
+            [ { "type": "staticButton", "title": "gs", "actions": [
+                { "trigger": "singleTap", "action": "typeText", "text": "git status" },
+                { "trigger": "longTap", "action": "typeText", "text": "ls", "pressReturn": false } ] } ]
+        """.data(using: .utf8)!
+        let actions = (try? JSONDecoder().decode([BarItemDefinition].self, from: fixture))?.first?.actions ?? []
+        guard case .typeText(text: "git status", pressReturn: true)? = actions.first(where: { $0.trigger == .singleTap })?.value,
+              case .typeText(text: "ls", pressReturn: false)? = actions.first(where: { $0.trigger == .longTap })?.value else {
+            XCTFail()
+            return
+        }
+    }
 }

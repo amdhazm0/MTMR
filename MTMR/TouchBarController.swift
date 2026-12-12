@@ -630,6 +630,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
                     print("error", url)
                 }
             }
+        case let .typeText(text: text, pressReturn: pressReturn):
+            return { TextTyper(text: text, pressReturn: pressReturn).send() }
         case let .custom(closure: closure):
             return closure
         case .none:

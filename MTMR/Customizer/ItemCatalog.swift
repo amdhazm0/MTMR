@@ -336,13 +336,21 @@ enum ItemCatalog {
 
     static func localizedTriggerTitle(_ trigger: String) -> String { L10n.tr(triggerTitleKey(trigger)) }
 
-    /// hidKey, keyPress, appleScript, shellScript, openUrl with their parameters.
+    /// hidKey, keyPress, keyCombo, typeText, appleScript, shellScript, openUrl with their parameters.
     static let actionTypes: [ActionTypeInfo] = [
         ActionTypeInfo(action: "hidKey", displayName: "Media / system key", fields: [
             FieldSpec(key: "keycode", label: "Key code", kind: .integer(range: 0 ... 255), help: "NX_KEYTYPE_* value, e.g. 0 = sound up, 1 = sound down, 7 = mute.", defaultValue: .int(0)),
         ]),
         ActionTypeInfo(action: "keyPress", displayName: "Key press", fields: [
             FieldSpec(key: "keycode", label: "Key code", kind: .integer(range: 0 ... 255), help: "Virtual key code, e.g. 53 = Esc.", defaultValue: .int(53)),
+        ]),
+        ActionTypeInfo(action: "keyCombo", displayName: "Keyboard shortcut", fields: [
+            FieldSpec(key: "keycode", label: "Key code", kind: .integer(range: 0 ... 255), help: "Virtual key code, e.g. 1 = S.", defaultValue: .int(1)),
+            FieldSpec(key: "modifiers", label: "Modifiers", kind: .stringList, help: "Any of command, option, control, shift.", defaultValue: .array([.string("command")])),
+        ]),
+        ActionTypeInfo(action: "typeText", displayName: "Type text", fields: [
+            text("text", "Text", "git status", "Typed into the focused app, whatever the keyboard layout.", ""),
+            bool("pressReturn", "Press Return", "Presses Return after the text, e.g. to run a terminal command.", true),
         ]),
         ActionTypeInfo(action: "appleScript", displayName: "AppleScript", fields: [
             scriptSource("actionAppleScript", "Script", "AppleScript to run."),

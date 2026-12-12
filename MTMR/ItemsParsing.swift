@@ -461,6 +461,7 @@ struct Action: Decodable {
         case shellScript(executable: String, parameters: [String])
         case custom(closure: () -> Void)
         case openUrl(url: String)
+        case typeText(text: String, pressReturn: Bool)
     }
     
     private enum ActionTypeRaw: String, Decodable {
@@ -470,6 +471,7 @@ struct Action: Decodable {
         case appleScript
         case shellScript
         case openUrl
+        case typeText
     }
     
     enum CodingKeys: String, CodingKey {
@@ -481,6 +483,8 @@ struct Action: Decodable {
         case executablePath
         case shellArguments
         case url
+        case text
+        case pressReturn
     }
     
     let trigger: Trigger
@@ -518,6 +522,11 @@ struct Action: Decodable {
         case .some(.openUrl):
             let url = try container.decode(String.self, forKey: .url)
             value = .openUrl(url: url)
+
+        case .some(.typeText):
+            let text = try container.decode(String.self, forKey: .text)
+            let pressReturn = try container.decodeIfPresent(Bool.self, forKey: .pressReturn) ?? true
+            value = .typeText(text: text, pressReturn: pressReturn)
         case .none:
             value = .none
         }

@@ -592,6 +592,24 @@ defaults write Toxblh.MTMR com.toxblh.mtmr.typing.keepApps -array com.microsoft.
  "keycode": 1,
 ```
 
+- `keyCombo`
+  > a key with modifiers: any of `command`, `option`, `control`, `shift`
+
+```json
+ "action": "keyCombo",
+ "keycode": 1,
+ "modifiers": ["command"],
+```
+
+- `typeText`
+  > types the text into the focused app, whatever the keyboard layout; handy for terminal commands
+
+```js
+ "action": "typeText",
+ "text": "git status",
+ "pressReturn": true, // optional, default true
+```
+
 - `appleScript`
 
 ```js
