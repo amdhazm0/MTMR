@@ -13,9 +13,12 @@
 
 import Cocoa
 import ApplicationServices
+import os
 
 final class TypingFocusWatcher {
     static let shared = TypingFocusWatcher()
+    /// `log stream --debug --predicate 'subsystem == "Toxblh.MTMR"'`
+    private let log = Logger(subsystem: "Toxblh.MTMR", category: "typing")
 
     /// True while MTMR should stay out of the way.
     private(set) var isTyping = false
@@ -48,6 +51,7 @@ final class TypingFocusWatcher {
 
     private func attach(to app: NSRunningApplication?) {
         detach()
+        log.debug("attach \(app?.bundleIdentifier ?? "-", privacy: .public) enabled=\(AppSettings.nativeBarWhileTyping) trusted=\(AXIsProcessTrusted())")
         guard AppSettings.nativeBarWhileTyping, AXIsProcessTrusted(),
               let app = app, app.processIdentifier != getpid(),
               !AppSettings.typingKeepAppIds.contains(app.bundleIdentifier ?? "")
@@ -65,12 +69,15 @@ final class TypingFocusWatcher {
             guard let refcon = refcon else { return }
             Unmanaged<TypingFocusWatcher>.fromOpaque(refcon).takeUnretainedValue().evaluate()
         }
-        guard AXObserverCreate(pid, callback, &created) == .success, let newObserver = created else {
+        let status = AXObserverCreate(pid, callback, &created)
+        guard status == .success, let newObserver = created else {
+            log.debug("AXObserverCreate failed: \(status.rawValue)")
             setTyping(false, immediately: true)
             return
         }
-        AXObserverAddNotification(newObserver, element, kAXFocusedUIElementChangedNotification as CFString,
-                                  Unmanaged.passUnretained(self).toOpaque())
+        let added = AXObserverAddNotification(newObserver, element, kAXFocusedUIElementChangedNotification as CFString,
+                                              Unmanaged.passUnretained(self).toOpaque())
+        log.debug("observe focus: \(added.rawValue)")
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(newObserver), .defaultMode)
         observer = newObserver
         appElement = element
@@ -80,8 +87,9 @@ final class TypingFocusWatcher {
     private func evaluate(immediately: Bool = false) {
         guard let appElement = appElement else { return }
         var focused: CFTypeRef?
-        let typing = AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focused) == .success
-            && focused.map { Self.isTextInput($0 as! AXUIElement) } == true
+        let result = AXUIElementCopyAttributeValue(appElement, kAXFocusedUIElementAttribute as CFString, &focused)
+        let typing = result == .success && focused.map { Self.isTextInput($0 as! AXUIElement) } == true
+        log.debug("focus changed: result=\(result.rawValue) role=\(focused.flatMap { Self.role(of: $0 as! AXUIElement) } ?? "-", privacy: .public) typing=\(typing)")
         setTyping(typing, immediately: immediately)
     }
 
@@ -106,6 +114,11 @@ final class TypingFocusWatcher {
     }
 
     private static let textRoles: Set<String> = [kAXTextFieldRole, kAXTextAreaRole, kAXComboBoxRole, "AXSearchField"]
+
+    private static func role(of element: AXUIElement) -> String? {
+        var value: CFTypeRef?
+        return AXUIElementCopyAttributeValue(element, kAXRoleAttribute as CFString, &value) == .success ? value as? String : nil
+    }
 
     static func isTextInput(_ element: AXUIElement) -> Bool {
         // Web and Electron content: an editable element or something inside one.
