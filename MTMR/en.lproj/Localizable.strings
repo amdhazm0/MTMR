@@ -368,3 +368,9 @@
 "  not connected" = "  not connected";
 " (not paired)" = " (not paired)";
 "option.icon" = "icon";
+"Pet" = "Pet";
+"A pixel pet walks here while nothing plays; tap it to make it hop." = "A pixel pet walks here while nothing plays; tap it to make it hop.";
+"option.none" = "none";
+"option.cat" = "cat";
+"option.dog" = "dog";
+"option.dino" = "dino";

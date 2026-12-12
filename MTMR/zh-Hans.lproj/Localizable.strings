@@ -368,3 +368,9 @@
 "  not connected" = "  未连接";
 " (not paired)" = "（未配对）";
 "option.icon" = "图标";
+"Pet" = "宠物";
+"A pixel pet walks here while nothing plays; tap it to make it hop." = "没有播放时，一只像素宠物在这里走动；点击它会跳起来。";
+"option.none" = "无";
+"option.cat" = "猫";
+"option.dog" = "狗";
+"option.dino" = "恐龙";
