@@ -368,3 +368,5 @@
 "  not connected" = "  未连接";
 " (not paired)" = "（未配对）";
 "option.icon" = "图标";
+"Native Touch Bar while typing" = "输入时显示应用自带的触控栏";
+"Keep MTMR while typing in current app" = "在当前应用中输入时保留 MTMR";
