@@ -386,11 +386,14 @@ A group can also be closed with this button:
   "bordered": false, // Optional
   "refreshInterval": 2, // in seconds. Optional. Default 5 seconds
   "disableMarquee": true, // to disable marquee effect. Optional. Default false
-  "pet": "cat" // Optional: "cat", "dog" or "dino"
+  "pet": "cat", // Optional: "cat", "dog" or "dino"
+  "petHouse": true // Optional: gives the pet a yard with a house
 },
 ```
 
 With `pet`, a small pixel-art pet walks back and forth in the widget while nothing plays. It stretches and falls asleep after a minute without keyboard, mouse or trackpad input, and wakes up when you use the Mac again. Tap it and it hops. When a track starts, the pet hides and the title comes back. The walking is done by Core Animation, so it costs MTMR almost no CPU. Give the widget a `width` (for example 200) so the pet has room to walk.
+
+With `"petHouse": true` the pet gets a small yard: a house with a smoking chimney, a food bowl, a ball, the sun by day and the moon and stars at night, and now and then a butterfly. The pet wanders, sits, eats, chases the ball and visits the house. When the Mac is idle it goes home to sleep (z's from the lit window) and comes out when you are back or tap it. Everything runs on one timer at 6 steps a second, 1 while it sleeps, and only while the widget is on screen.
 
 #### `pomodoro`
 

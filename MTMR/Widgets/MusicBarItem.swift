@@ -34,17 +34,17 @@ class MusicBarItem: CustomButtonTouchBarItem {
     private var timer: Timer?
     private let iconSize = NSSize(width: 21, height: 21)
     /// Shown in place of the title while nothing plays (`"pet": "cat"`).
-    private let petView: TouchBarPetView?
+    private let petView: (NSView & TouchBarPetScene)?
     private lazy var petMinWidth: NSLayoutConstraint = {
         let constraint = view.widthAnchor.constraint(greaterThanOrEqualToConstant: 120)
         constraint.priority = .defaultHigh
         return constraint
     }()
 
-    init(identifier: NSTouchBarItem.Identifier, interval: TimeInterval, disableMarquee: Bool, pet: PetKind? = nil) {
+    init(identifier: NSTouchBarItem.Identifier, interval: TimeInterval, disableMarquee: Bool, pet: PetKind? = nil, petHouse: Bool = false) {
         self.interval = interval
         self.disableMarquee = disableMarquee
-        petView = pet.map { TouchBarPetView(kind: $0) }
+        petView = pet.map { kind -> NSView & TouchBarPetScene in petHouse ? TouchBarPetHouseView(kind: kind) : TouchBarPetView(kind: kind) }
 
         super.init(identifier: identifier, title: "⏳")
         showLoadingPlaceholder()

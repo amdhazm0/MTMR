@@ -134,6 +134,7 @@ enum ItemCatalog {
                 refresh(5),
                 bool("disableMarquee", "Disable marquee", "Turns off the scrolling title effect.", false),
                 choice("pet", "Pet", ["none", "cat", "dog", "dino"], "A pixel pet walks here while nothing plays; tap it to make it hop.", "cat"),
+                bool("petHouse", "Pet house", "Gives the pet a yard: a house, a food bowl, a ball, day and night.", true),
             ],
             supportsActions: true, defaultJSON: obj("music")
         ),

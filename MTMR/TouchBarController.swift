@@ -515,8 +515,8 @@ class TouchBarController: NSObject, NSTouchBarDelegate {
             barItem = CurrencyBarItem(identifier: identifier, interval: interval, from: from, to: to, full: full)
         case .inputsource:
             barItem = InputSourceBarItem(identifier: identifier)
-        case let .music(interval: interval, disableMarquee: disableMarquee, pet: pet):
-            barItem = MusicBarItem(identifier: identifier, interval: interval, disableMarquee: disableMarquee, pet: pet)
+        case let .music(interval: interval, disableMarquee: disableMarquee, pet: pet, petHouse: petHouse):
+            barItem = MusicBarItem(identifier: identifier, interval: interval, disableMarquee: disableMarquee, pet: pet, petHouse: petHouse)
         case let .group(items: items, showsIcon: showsIcon):
             barItem = GroupBarItem(identifier: identifier, items: items, showsIcon: showsIcon) { [weak self] identifier, definition in
                 self?.createItem(forIdentifier: identifier, definition: definition)

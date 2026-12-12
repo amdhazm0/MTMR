@@ -185,7 +185,7 @@ enum ItemType: Decodable {
     case yandexWeather(interval: Double)
     case currency(interval: Double, from: String, to: String, full: Bool)
     case inputsource
-    case music(interval: Double, disableMarquee: Bool, pet: PetKind?)
+    case music(interval: Double, disableMarquee: Bool, pet: PetKind?, petHouse: Bool)
     case group(items: [BarItemDefinition], showsIcon: Bool)
     case nightShift
     case dnd
@@ -224,6 +224,7 @@ enum ItemType: Decodable {
         case filter
         case disableMarquee
         case pet
+        case petHouse
         case alternativeImages
         case sourceApple
         case sourceBash
@@ -351,7 +352,8 @@ enum ItemType: Decodable {
             let disableMarquee = try container.decodeIfPresent(Bool.self, forKey: .disableMarquee) ?? false
             // Unknown names and "none" mean no pet.
             let pet = try container.decodeIfPresent(String.self, forKey: .pet).flatMap(PetKind.init(rawValue:))
-            self = .music(interval: interval, disableMarquee: disableMarquee, pet: pet)
+            let petHouse = try container.decodeIfPresent(Bool.self, forKey: .petHouse) ?? false
+            self = .music(interval: interval, disableMarquee: disableMarquee, pet: pet, petHouse: petHouse)
 
         case .group:
             let items = try container.decode([BarItemDefinition].self, forKey: .items)

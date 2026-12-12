@@ -97,6 +97,7 @@
 		B0679BC1215AE73F000FC6B4 /* dsa_pub.pem in Resources */ = {isa = PBXBuildFile; fileRef = B0679BC0215AE73F000FC6B4 /* dsa_pub.pem */; };
 		B08126EF217BD0B900A98970 /* PomodoroBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08126EE217BD0B900A98970 /* PomodoroBarItem.swift */; };
 		A11A0003AB1A0003AB1A0003 /* TouchBarPet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A0004AB1A0004AB1A0004 /* TouchBarPet.swift */; };
+		A11A0007AB1A0007AB1A0007 /* TouchBarPetHouse.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11A0008AB1A0008AB1A0008 /* TouchBarPetHouse.swift */; };
 		B08126F1217BE19000A98970 /* WidgetProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08126F0217BE19000A98970 /* WidgetProtocol.swift */; };
 		B08173272135F02B005D4908 /* NightShiftBarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B08173262135F02B005D4908 /* NightShiftBarItem.swift */; };
 		B081732A2135F354005D4908 /* CoreBrightness.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B08173292135F354005D4908 /* CoreBrightness.framework */; };
@@ -223,6 +224,7 @@
 		B0679BC0215AE73F000FC6B4 /* dsa_pub.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = dsa_pub.pem; sourceTree = "<group>"; };
 		B08126EE217BD0B900A98970 /* PomodoroBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PomodoroBarItem.swift; sourceTree = "<group>"; };
 		A11A0004AB1A0004AB1A0004 /* TouchBarPet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchBarPet.swift; sourceTree = "<group>"; };
+		A11A0008AB1A0008AB1A0008 /* TouchBarPetHouse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TouchBarPetHouse.swift; sourceTree = "<group>"; };
 		B08126F0217BE19000A98970 /* WidgetProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetProtocol.swift; sourceTree = "<group>"; };
 		B08173262135F02B005D4908 /* NightShiftBarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightShiftBarItem.swift; sourceTree = "<group>"; };
 		B08173282135F128005D4908 /* CBBlueLightClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CBBlueLightClient.h; sourceTree = "<group>"; };
@@ -463,6 +465,7 @@
 				B08173262135F02B005D4908 /* NightShiftBarItem.swift */,
 				B08126EE217BD0B900A98970 /* PomodoroBarItem.swift */,
 				A11A0004AB1A0004AB1A0004 /* TouchBarPet.swift */,
+				A11A0008AB1A0008AB1A0008 /* TouchBarPetHouse.swift */,
 				36C2ECD6207B6DAE003CDA33 /* TimeTouchBarItem.swift */,
 				6027D1B82080E52A004FFDC7 /* VolumeViewController.swift */,
 				607EEA4A2087835F009DA5F0 /* WeatherBarItem.swift */,
@@ -640,6 +643,7 @@
 				B0F54A7A2295AC7D00B4C509 /* DarkModeBarItem.swift in Sources */,
 				B08126EF217BD0B900A98970 /* PomodoroBarItem.swift in Sources */,
 				A11A0003AB1A0003AB1A0003 /* TouchBarPet.swift in Sources */,
+				A11A0007AB1A0007AB1A0007 /* TouchBarPetHouse.swift in Sources */,
 				4CF222ED26CC43D50025BDA7 /* CPU.swift in Sources */,
 				9E38FC3AC94CCFBCC29CAE83 /* JSONValue.swift in Sources */,
 				7B0DEAD35F2550B6B67EAFF8 /* PresetDocument.swift in Sources */,
