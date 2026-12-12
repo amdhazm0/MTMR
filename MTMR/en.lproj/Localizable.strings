@@ -368,3 +368,7 @@
 "  not connected" = "  not connected";
 " (not paired)" = " (not paired)";
 "option.icon" = "icon";
+"Animated Image" = "Animated Image";
+"Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions." = "Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions.";
+"Image file" = "Image file";
+"GIF or APNG: a file path or base64 data." = "GIF or APNG: a file path or base64 data.";

@@ -368,3 +368,7 @@
 "  not connected" = "  未连接";
 " (not paired)" = "（未配对）";
 "option.icon" = "图标";
+"Animated Image" = "动画图片";
+"Plays an animated GIF or APNG with the frame timing from the file. Taps run its actions." = "播放 GIF 或 APNG 动画，帧时长取自文件。点击会运行其动作。";
+"Image file" = "图片文件";
+"GIF or APNG: a file path or base64 data." = "GIF 或 APNG：文件路径或 base64 数据。";
