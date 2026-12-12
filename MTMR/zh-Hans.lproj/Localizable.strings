@@ -385,3 +385,12 @@
 "option.label" = "标签";
 "Pet house" = "宠物小屋";
 "Gives the pet a yard: a house, a food bowl, a ball, day and night." = "给宠物一个小院子：房子、食盆、球，还有白天和黑夜。";
+"Greeting" = "问候语";
+"Says good morning, afternoon, evening or night with your name." = "按时间说早上好、下午好、晚上好或晚安，并带上你的名字。";
+"Empty uses the first name of your Mac account." = "留空则使用 Mac 账户的名字。";
+"Language of the greeting." = "问候语的语言。";
+"Emoji" = "表情符号";
+"Shows a sun or moon before the greeting." = "在问候语前显示太阳或月亮。";
+"option.en" = "英语";
+"option.ar" = "阿拉伯语";
+"Name" = "名字";
